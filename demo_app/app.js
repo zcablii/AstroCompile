@@ -2121,4 +2121,50 @@ async function boot() {
   }
 }
 
+/* -------------------------------------------------------------------------- */
+/* Subtle Footer View Counter (PV + UV via Abacus, zero tracking cookies)     */
+/* -------------------------------------------------------------------------- */
+async function initVisitCounter() {
+  const el = document.getElementById("visitStats");
+  if (!el) return;
+  const ns = "zcablii-astrocompile-site";
+  const host = (window.location.hostname || "").toLowerCase();
+  const isLocal = !host || host === "localhost" || host === "127.0.0.1" || window.location.protocol === "file:";
+  const base = "https://abacus.jasoncameron.dev";
+
+  const fetchVal = async (path) => {
+    try {
+      const res = await fetch(`${base}/${path}`, { mode: "cors", cache: "no-store" });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return typeof data?.value === "number" && data.value >= 0 ? data.value : null;
+    } catch {
+      return null;
+    }
+  };
+
+  let uvAlready = false;
+  try {
+    uvAlready = window.localStorage.getItem("astrocompile_uv_seen") === "1";
+  } catch {
+    uvAlready = false;
+  }
+
+  const pvPath = isLocal ? `get/${ns}/views` : `hit/${ns}/views`;
+  const uvPath = (isLocal || uvAlready) ? `get/${ns}/visitors` : `hit/${ns}/visitors`;
+
+  const [pv, uv] = await Promise.all([fetchVal(pvPath), fetchVal(uvPath)]);
+  if (!isLocal && !uvAlready && uv !== null) {
+    try { window.localStorage.setItem("astrocompile_uv_seen", "1"); } catch {}
+  }
+
+  if (pv === null && uv === null) return;
+  const parts = [];
+  if (pv !== null) parts.push(`${pv.toLocaleString()} views`);
+  if (uv !== null) parts.push(`${uv.toLocaleString()} visitors`);
+  el.textContent = `· ${parts.join(" · ")}`;
+  el.hidden = false;
+}
+
 boot();
+initVisitCounter();
