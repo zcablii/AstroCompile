@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use AstroCompile or AstroBench-40 in your academic research, please cite this work as below."
+type: software
+title: "AstroCompile: Compiling Orbital Planetary Remote Sensing into Photorealistic, Terramechanics-Verified Drivable Worlds"
+abstract: >-
+  AstroCompile is a planetary world compiler and 40-site dual-rover Mars plus
+  Artemis III Lunar benchmark (AstroBench-40) that transforms public-domain
+  orbital remote sensing (HiRISE, CTX, THEMIS Thermal Inertia, CRISM, LROC NAC,
+  LOLA, and LRO Diviner) into photorealistic, multi-engine drivable 3D worlds
+  via 0.25 m differentiable Hapke Shape-from-Shading, headless Cycles OptiX
+  rendering, orbital-physics terramechanics inversion, local open-weight VLM
+  harness evolving, PyChrono SCM/CRM GPU SPH, and 256-environment MuJoCo MJX.
+authors:
+  - family-names: "Li"
+    given-names: "Yuxuan"
+    affiliation: "Nanyang Technological University (NTU), Singapore"
+    email: "yuxuan.li.17@alumni.ucl.ac.uk"
+version: "1.0.0"
+date-released: "2026-12-25"
+license: "PolyForm-Noncommercial-1.0.0"
+repository-code: "https://github.com/zcablii/AstroCompile"
+url: "https://zcablii.github.io/AstroCompile/"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/spaces/GreatBird/AstroCompile"
+    description: "Interactive 3D Planetary World Compiler Demo (Hugging Face Space)"
+  - type: url
+    value: "https://huggingface.co/datasets/GreatBird/AstroCompile-Bench"
+    description: "AstroBench-40 Benchmark Dataset (Hugging Face Datasets)"
+keywords:
+  - planetary robotics
+  - Mars rover
+  - lunar exploration
+  - terramechanics
+  - shape-from-shading
+  - differentiable rendering
+  - orbital remote sensing
+  - physics simulation
+  - vision-language models
+  - digital twins

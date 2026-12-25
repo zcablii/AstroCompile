@@ -1,0 +1,122 @@
+{
+  "schema_version": "2.0.0",
+  "generated_utc": "2026-12-23T08:14:46+00:00",
+  "wall_time_s": 175.94,
+  "site_id": "lunar_shackleton_ridge_1km",
+  "body": "moon",
+  "region": "Shackleton - de Gerlache Connecting Ridge (Artemis III 1 km Multi-Scale Region)",
+  "gravity_mps2": 1.625,
+  "center_lat_deg": -89.549425,
+  "center_lon_deg": 220.818258,
+  "polar_stereo_center_xy_m": [
+    -8931.0,
+    -10340.0
+  ],
+  "size_xy_m": [
+    1000.0,
+    1000.0
+  ],
+  "dtm_resolution_m": 2.0,
+  "ortho_resolution_m": 1.0,
+  "farfield_size_xy_m": [
+    5000.0,
+    5000.0
+  ],
+  "farfield_resolution_m": 10.0,
+  "crs_proj4": "+proj=stere +lat_0=-90 +lat_ts=-90 +lon_0=0 +k=1 +x_0=0 +y_0=0 +R=1737400 +units=m +no_defs",
+  "dtm_1km_path": "data/lunar_shackleton/shackleton_1km_dtm.tif",
+  "ortho_1km_path": "data/lunar_shackleton/shackleton_1km_ortho.tif",
+  "farfield_5km_dtm_path": "data/lunar_shackleton/shackleton_5km_farfield_dtm.tif",
+  "diviner_ra_1km_path": "data/lunar_shackleton/diviner_ra_1km.tif",
+  "diviner_h_param_1km_path": "data/lunar_shackleton/diviner_h_param_1km.tif",
+  "diviner_tmin_1km_path": "data/lunar_shackleton/diviner_tmin_1km.tif",
+  "diviner_tmax_1km_path": "data/lunar_shackleton/diviner_tmax_1km.tif",
+  "diviner_summary_path": "data/lunar_shackleton/diviner_summary.json",
+  "dtm_1km_stats": {
+    "shape_hw": [
+      500,
+      500
+    ],
+    "min_m": 1443.63,
+    "max_m": 1813.37,
+    "mean_m": 1627.62,
+    "relief_m": 369.74,
+    "slope_mean_deg": 17.5,
+    "slope_p95_deg": 23.49,
+    "slope_max_deg": 52.17,
+    "nodata_pixels": 0,
+    "sha256": "f43c76c727f4b391da3dcf94adf2f0b67376c2a75ea7779115f02fce5ceba14e"
+  },
+  "ortho_1km_stats": {
+    "shape_hw": [
+      1000,
+      1000
+    ],
+    "mean_dn": 153.2,
+    "std_dn": 40.3,
+    "sha256": "b7a8e029b46783da205afb29913cdcae6bff8a8c429bc6062f67881fbe7a5a88"
+  },
+  "farfield_5km_stats": {
+    "shape_hw": [
+      500,
+      500
+    ],
+    "min_m": 887.97,
+    "max_m": 1954.64,
+    "relief_m": 1066.67,
+    "lola_vertical_tie_offset_m": -2.906,
+    "inner_overlap_mean_abs_diff_m": 0.739,
+    "nodata_pixels": 0,
+    "sha256": "b687a39eaec588f8d8e9b7e1444723c631f4cc0b441c140f8de3a5351bf9defa"
+  },
+  "diviner_stats": {
+    "slices_loaded": 16,
+    "tbol_min_k": 60.39,
+    "tbol_max_k": 271.43,
+    "tbol_mean_k": 136.19,
+    "h_param_mean_m": 0.0837,
+    "ra_mean_pct": 1.119,
+    "ra_p95_pct": 1.556
+  },
+  "lroc_edr_solar_metadata": {
+    "edr_incidence_angle_deg": 88.55,
+    "edr_solar_elevation_deg": 1.45,
+    "edr_emission_angle_deg": 1.69,
+    "edr_phase_angle_deg": 88.79,
+    "sub_solar_lat_deg": -1.57,
+    "sub_solar_lon_deg": 8.89,
+    "edr_sub_solar_azimuth_deg": 96.62,
+    "edr_north_azimuth_deg": 357.17,
+    "edr_resolution_m": 1.1185
+  },
+  "site_spec": {
+    "site_id": "lunar_shackleton_ridge_1km",
+    "body": "moon",
+    "gravity_mps2": 1.625,
+    "center_lat_deg": -89.549425,
+    "center_lon_deg": 220.818258,
+    "size_xy_m": [
+      1000.0,
+      1000.0
+    ],
+    "dtm_resolution_m": 2.0,
+    "ortho_resolution_m": 1.0,
+    "hirise_sun_azimuth_deg": 8.89,
+    "hirise_sun_elevation_deg": 1.45,
+    "hirise_incidence_deg": 88.55,
+    "dust_optical_depth_tau": 0.0,
+    "pds_sol_range": null,
+    "segment_index": null,
+    "data_split": "lunar_zeroshot"
+  },
+  "provenance_urls": [
+    "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/SHACKRDGE02/NAC_DTM_SHACKRDGE02_P895S2245.IMG",
+    "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/SHACKRDGE02/NAC_DTM_SHACKRDGE02_M139797542_120CM.IMG",
+    "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/SHACKRDGE02/NAC_DTM_SHACKRDGE02_README.TXT",
+    "https://wms.lroc.asu.edu/lroc/view_lroc/LRO-L-LROC-2-EDR-V1.0/M139797542LE",
+    "https://pgda.gsfc.nasa.gov/data/LOLA_5mpp/87S/ldem_87s_5mpp.tif",
+    "https://pgda.gsfc.nasa.gov/products/81",
+    "https://pds-geosciences.wustl.edu/lro/urn-nasa-pds-lro_diviner_derived1/data_derived_pcp/diurnal/ltim/pols/",
+    "https://pds-geosciences.wustl.edu/lro/urn-nasa-pds-lro_diviner_derived1/data_derived_prp/dlre_prp_south.tab"
+  ]
+}

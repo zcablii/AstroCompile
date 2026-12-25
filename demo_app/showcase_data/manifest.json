@@ -1,0 +1,1399 @@
+{
+  "project": "AstroCompile",
+  "tagline": "Executable Planetary World Compiler: 0.25m Differentiable Hapke SfS \u00b7 THEMIS TI & LRO Diviner \u00b7 PyChrono SCM/CRM \u00b7 Cycles OptiX",
+  "sites": [
+    {
+      "key": "seg_03",
+      "site_id": "jezero_s33_d12_396_sol0698",
+      "title": "Jezero Steep Delta (Sol 698)",
+      "badge": "+21.7\u00b0 Slope | Pitch r=0.863, Roll r=0.945",
+      "body": "mars",
+      "rover_model": "perseverance",
+      "file": "showcase_data/seg_03.json",
+      "has_cycles": true,
+      "has_video": true,
+      "arms_available": [
+        "baseline_bare",
+        "baseline_naive_cv",
+        "local_vlm_base",
+        "local_vlm_evolved",
+        "teacher"
+      ]
+    },
+    {
+      "key": "seg_02",
+      "site_id": "jezero_s07_d1478_1830_sol0202",
+      "title": "South S\u00e9\u00edtah TARs (Sol 202)",
+      "badge": "6.44m Ripples | 0.25m SfS & TAR FFT",
+      "body": "mars",
+      "rover_model": "perseverance",
+      "file": "showcase_data/seg_02.json",
+      "has_cycles": true,
+      "has_video": false,
+      "arms_available": [
+        "baseline_bare",
+        "baseline_naive_cv",
+        "local_vlm_base",
+        "local_vlm_evolved",
+        "teacher"
+      ]
+    },
+    {
+      "key": "gale_curiosity",
+      "site_id": "gale_s026_d6_350_sol0528",
+      "title": "Gale Crater \u2014 Dingo Gap Sand Ripple Crossing",
+      "badge": "Curiosity Cross-Mission | TI 491 | NASA Slip 12.2%",
+      "body": "mars",
+      "rover_model": "curiosity",
+      "file": "showcase_data/gale_curiosity.json",
+      "has_cycles": true,
+      "has_video": false,
+      "arms_available": [
+        "local_vlm_evolved"
+      ]
+    },
+    {
+      "key": "seg_07",
+      "site_id": "jezero_s51_d1072_1916_sol1101",
+      "title": "Extreme-Slip Scarp (Sol 1101)",
+      "badge": "72.5% Peak Slip | -81.8% Slip MAE",
+      "body": "mars",
+      "rover_model": "perseverance",
+      "file": "showcase_data/seg_07.json",
+      "has_cycles": false,
+      "has_video": false,
+      "arms_available": [
+        "baseline_bare",
+        "baseline_naive_cv",
+        "local_vlm_base",
+        "local_vlm_evolved"
+      ]
+    },
+    {
+      "key": "lunar_shackleton",
+      "site_id": "lunar_shackleton_ridge_89p5s",
+      "title": "Artemis III South Pole \u2014 1 km Multi-Scale",
+      "badge": "708h Sun & PSR | 1.18\u00b0 Sun | g=1.625 m/s\u00b2",
+      "body": "moon",
+      "rover_model": "viper",
+      "file": "showcase_data/lunar_shackleton.json",
+      "has_cycles": true,
+      "has_video": true,
+      "arms_available": [
+        "local_vlm_evolved"
+      ]
+    }
+  ],
+  "rover_models": {
+    "perseverance": {
+      "url": "showcase_data/models/perseverance.glb",
+      "size_kb": 3455.5,
+      "native_meters": true,
+      "scale": 1.0,
+      "source": "Perseverance.glb"
+    },
+    "curiosity": {
+      "url": "showcase_data/models/curiosity.glb",
+      "size_kb": 2414.6,
+      "native_meters": true,
+      "scale": 1.0,
+      "source": "Curiosity.glb"
+    },
+    "viper": {
+      "url": "showcase_data/models/viper.glb",
+      "size_kb": 856.4,
+      "native_meters": true,
+      "scale": 1.0,
+      "source": "VIPER.glb"
+    },
+    "ingenuity": {
+      "url": "showcase_data/models/ingenuity.glb",
+      "size_kb": 659.9,
+      "native_meters": true,
+      "scale": 1.0,
+      "source": "Ingenuity.glb"
+    }
+  },
+  "cinema_videos": [
+    {
+      "id": "lunar_shackleton_cinema_flythrough",
+      "title": "Lunar Shackleton Cinema Flythrough",
+      "url": "showcase_data/media/lunar_shackleton_cinema_flythrough.mp4",
+      "size_mb": 6.05
+    },
+    {
+      "id": "mars_jezero_cinema_flythrough",
+      "title": "Mars Jezero Cinema Flythrough",
+      "url": "showcase_data/media/mars_jezero_cinema_flythrough.mp4",
+      "size_mb": 9.32
+    }
+  ],
+  "dev_ablation": {
+    "split": "train_evolve_only_segments_1_to_10",
+    "blind_test_sealed_untouched": true,
+    "sites": [
+      "jezero_s07_d1478_1830_sol0202",
+      "jezero_s33_d12_396_sol0698",
+      "jezero_s52_d952_1336_sol1140",
+      "jezero_s47_d4170_5544_sol0999",
+      "jezero_s51_d1072_1916_sol1101"
+    ],
+    "method_means": {
+      "baseline_bare": {
+        "n_sites": 5,
+        "mean_shadow_iou": 0.0,
+        "mean_l1_reflectance": 0.2862,
+        "mean_navcam_horizon_rmse_px": 52.4444,
+        "mean_slip_mae": 0.1912,
+        "mean_pitch_rmse_deg": 2.6886,
+        "mean_roll_rmse_deg": 2.5377,
+        "mean_composite_score": 0.3704
+      },
+      "baseline_naive_cv": {
+        "n_sites": 5,
+        "mean_shadow_iou": 0.1361,
+        "mean_l1_reflectance": 0.2843,
+        "mean_navcam_horizon_rmse_px": 53.0936,
+        "mean_slip_mae": 0.1808,
+        "mean_pitch_rmse_deg": 2.6043,
+        "mean_roll_rmse_deg": 2.3993,
+        "mean_composite_score": 0.4578
+      },
+      "local_vlm_base": {
+        "n_sites": 5,
+        "mean_shadow_iou": 0.1378,
+        "mean_l1_reflectance": 0.2843,
+        "mean_navcam_horizon_rmse_px": 53.1496,
+        "mean_slip_mae": 0.1688,
+        "mean_pitch_rmse_deg": 2.506,
+        "mean_roll_rmse_deg": 2.2054,
+        "mean_composite_score": 0.4583
+      },
+      "teacher": {
+        "n_sites": 3,
+        "mean_shadow_iou": 0.1548,
+        "mean_l1_reflectance": 0.301,
+        "mean_navcam_horizon_rmse_px": 51.428,
+        "mean_slip_mae": 0.2104,
+        "mean_pitch_rmse_deg": 2.234,
+        "mean_roll_rmse_deg": 2.155,
+        "mean_composite_score": 0.4693
+      },
+      "local_vlm_evolved": {
+        "n_sites": 5,
+        "mean_shadow_iou": 0.1036,
+        "mean_l1_reflectance": 0.2861,
+        "mean_navcam_horizon_rmse_px": 53.0598,
+        "mean_slip_mae": 0.0724,
+        "mean_pitch_rmse_deg": 2.5484,
+        "mean_roll_rmse_deg": 2.4027,
+        "mean_composite_score": 0.4883
+      }
+    },
+    "per_site_rows": [
+      {
+        "site_id": "jezero_s07_d1478_1830_sol0202",
+        "segment_index": 2,
+        "method_key": "baseline_bare",
+        "method_label": "Bare DTM",
+        "best_iteration": 0,
+        "total_iterations": 0,
+        "orbital_shadow_iou": 0.0,
+        "orbital_l1_reflectance": 0.3056,
+        "navcam_horizon_rmse_px": 61.67,
+        "slip_longitudinal_mae": 0.15738,
+        "pitch_rmse_deg": 2.7745,
+        "roll_rmse_deg": 2.1072,
+        "composite_score": 0.3432
+      },
+      {
+        "site_id": "jezero_s07_d1478_1830_sol0202",
+        "segment_index": 2,
+        "method_key": "baseline_naive_cv",
+        "method_label": "Static CV",
+        "best_iteration": 0,
+        "total_iterations": 0,
+        "orbital_shadow_iou": 0.1142,
+        "orbital_l1_reflectance": 0.30769,
+        "navcam_horizon_rmse_px": 56.266,
+        "slip_longitudinal_mae": 0.15738,
+        "pitch_rmse_deg": 2.7745,
+        "roll_rmse_deg": 2.1072,
+        "composite_score": 0.41192
+      },
+      {
+        "site_id": "jezero_s07_d1478_1830_sol0202",
+        "segment_index": 2,
+        "method_key": "local_vlm_base",
+        "method_label": "Local VLM (Base Skills)",
+        "best_iteration": 3,
+        "total_iterations": 3,
+        "orbital_shadow_iou": 0.11658,
+        "orbital_l1_reflectance": 0.30349,
+        "navcam_horizon_rmse_px": 55.922,
+        "slip_longitudinal_mae": 0.12861,
+        "pitch_rmse_deg": 2.473,
+        "roll_rmse_deg": 1.9241,
+        "composite_score": 0.42959
+      },
+      {
+        "site_id": "jezero_s07_d1478_1830_sol0202",
+        "segment_index": 2,
+        "method_key": "teacher",
+        "method_label": "Frontier Teacher",
+        "best_iteration": 5,
+        "total_iterations": 5,
+        "orbital_shadow_iou": 0.11909,
+        "orbital_l1_reflectance": 0.31028,
+        "navcam_horizon_rmse_px": 61.695,
+        "slip_longitudinal_mae": 0.14393,
+        "pitch_rmse_deg": 1.5081,
+        "roll_rmse_deg": 1.5826,
+        "composite_score": 0.43255
+      },
+      {
+        "site_id": "jezero_s07_d1478_1830_sol0202",
+        "segment_index": 2,
+        "method_key": "local_vlm_evolved",
+        "method_label": "Local VLM (Evolved Skills)",
+        "best_iteration": 0,
+        "total_iterations": 3,
+        "orbital_shadow_iou": 0.09774,
+        "orbital_l1_reflectance": 0.30704,
+        "navcam_horizon_rmse_px": 61.163,
+        "slip_longitudinal_mae": 0.13982,
+        "pitch_rmse_deg": 1.7098,
+        "roll_rmse_deg": 1.5567,
+        "composite_score": 0.41718
+      },
+      {
+        "site_id": "jezero_s33_d12_396_sol0698",
+        "segment_index": 3,
+        "method_key": "baseline_bare",
+        "method_label": "Bare DTM",
+        "best_iteration": 0,
+        "total_iterations": 0,
+        "orbital_shadow_iou": 0.0,
+        "orbital_l1_reflectance": 0.31016,
+        "navcam_horizon_rmse_px": 35.997,
+        "slip_longitudinal_mae": 0.50549,
+        "pitch_rmse_deg": 2.5959,
+        "roll_rmse_deg": 2.4036,
+        "composite_score": 0.30633
+      },
+      {
+        "site_id": "jezero_s33_d12_396_sol0698",
+        "segment_index": 3,
+        "method_key": "baseline_naive_cv",
+        "method_label": "Static CV",
+        "best_iteration": 0,
+        "total_iterations": 0,
+        "orbital_shadow_iou": 0.14915,
+        "orbital_l1_reflectance": 0.30392,
+        "navcam_horizon_rmse_px": 42.879,
+        "slip_longitudinal_mae": 0.50549,
+        "pitch_rmse_deg": 2.5959,
+        "roll_rmse_deg": 2.4036,
+        "composite_score": 0.3894
+      },
+      {
+        "site_id": "jezero_s33_d12_396_sol0698",
+        "segment_index": 3,
+        "method_key": "local_vlm_base",
+        "method_label": "Local VLM (Base Skills)",
+        "best_iteration": 1,
+        "total_iterations": 3,
+        "orbital_shadow_iou": 0.15686,
+        "orbital_l1_reflectance": 0.30516,
+        "navcam_horizon_rmse_px": 43.465,
+        "slip_longitudinal_mae": 0.42872,
+        "pitch_rmse_deg": 2.4284,
+        "roll_rmse_deg": 1.6718,
+        "composite_score": 0.39357
+      },
+      {
+        "site_id": "jezero_s33_d12_396_sol0698",
+        "segment_index": 3,
+        "method_key": "teacher",
+        "method_label": "Frontier Teacher",
+        "best_iteration": 4,
+        "total_iterations": 5,
+        "orbital_shadow_iou": 0.1633,
+        "orbital_l1_reflectance": 0.30624,
+        "navcam_horizon_rmse_px": 43.052,
+        "slip_longitudinal_mae": 0.46597,
+        "pitch_rmse_deg": 2.6901,
+        "roll_rmse_deg": 1.6952,
+        "composite_score": 0.39478
+      },
+      {
+        "site_id": "jezero_s33_d12_396_sol0698",
+        "segment_index": 3,
+        "method_key": "local_vlm_evolved",
+        "method_label": "Local VLM (Evolved Skills)",
+        "best_iteration": 2,
+        "total_iterations": 3,
+        "orbital_shadow_iou": 0.02941,
+        "orbital_l1_reflectance": 0.31118,
+        "navcam_horizon_rmse_px": 36.435,
+        "slip_longitudinal_mae": 0.13931,
+        "pitch_rmse_deg": 3.3303,
+        "roll_rmse_deg": 2.6956,
+        "composite_score": 0.3818
+      },
+      {
+        "site_id": "jezero_s52_d952_1336_sol1140",
+        "segment_index": 8,
+        "method_key": "baseline_bare",
+        "method_label": "Bare DTM",
+        "best_iteration": 0,
+        "total_iterations": 0,
+        "orbital_shadow_iou": 0.0,
+        "orbital_l1_reflectance": 0.28717,
+        "navcam_horizon_rmse_px": 49.286,
+        "slip_longitudinal_mae": 0.04209,
+        "pitch_rmse_deg": 2.5277,
+        "roll_rmse_deg": 3.1375,
+        "composite_score": 0.44651
+      },
+      {
+        "site_id": "jezero_s52_d952_1336_sol1140",
+        "segment_index": 8,
+        "method_key": "baseline_naive_cv",
+        "method_label": "Static CV",
+        "best_iteration": 0,
+        "total_iterations": 0,
+        "orbital_shadow_iou": 0.09447,
+        "orbital_l1_reflectance": 0.28623,
+        "navcam_horizon_rmse_px": 49.838,
+        "slip_longitudinal_mae": 0.04209,
+        "pitch_rmse_deg": 2.5277,
+        "roll_rmse_deg": 3.1375,
+        "composite_score": 0.49932
+      },
+      {
+        "site_id": "jezero_s52_d952_1336_sol1140",
+        "segment_index": 8,
+        "method_key": "local_vlm_base",
+        "method_label": "Local VLM (Base Skills)",
+        "best_iteration": 1,
+        "total_iterations": 3,
+        "orbital_shadow_iou": 0.09631,
+        "orbital_l1_reflectance": 0.2864,
+        "navcam_horizon_rmse_px": 49.815,
+        "slip_longitudinal_mae": 0.02243,
+        "pitch_rmse_deg": 2.5778,
+        "roll_rmse_deg": 3.2199,
+        "composite_score": 0.52585
+      },
+      {
+        "site_id": "jezero_s52_d952_1336_sol1140",
+        "segment_index": 8,
+        "method_key": "teacher",
+        "method_label": "Frontier Teacher",
+        "best_iteration": 4,
+        "total_iterations": 4,
+        "orbital_shadow_iou": 0.18196,
+        "orbital_l1_reflectance": 0.28662,
+        "navcam_horizon_rmse_px": 49.537,
+        "slip_longitudinal_mae": 0.02118,
+        "pitch_rmse_deg": 2.5038,
+        "roll_rmse_deg": 3.1872,
+        "composite_score": 0.5807
+      },
+      {
+        "site_id": "jezero_s52_d952_1336_sol1140",
+        "segment_index": 8,
+        "method_key": "local_vlm_evolved",
+        "method_label": "Local VLM (Evolved Skills)",
+        "best_iteration": 0,
+        "total_iterations": 3,
+        "orbital_shadow_iou": 0.13833,
+        "orbital_l1_reflectance": 0.28681,
+        "navcam_horizon_rmse_px": 49.501,
+        "slip_longitudinal_mae": 0.02312,
+        "pitch_rmse_deg": 2.5386,
+        "roll_rmse_deg": 3.2349,
+        "composite_score": 0.54574
+      },
+      {
+        "site_id": "jezero_s47_d4170_5544_sol0999",
+        "segment_index": 6,
+        "method_key": "baseline_bare",
+        "method_label": "Bare DTM",
+        "best_iteration": 0,
+        "total_iterations": 0,
+        "orbital_shadow_iou": 0.0,
+        "orbital_l1_reflectance": 0.26919,
+        "navcam_horizon_rmse_px": 22.392,
+        "slip_longitudinal_mae": 0.13354,
+        "pitch_rmse_deg": 3.013,
+        "roll_rmse_deg": 2.6743,
+        "composite_score": 0.40577
+      },
+      {
+        "site_id": "jezero_s47_d4170_5544_sol0999",
+        "segment_index": 6,
+        "method_key": "baseline_naive_cv",
+        "method_label": "Static CV",
+        "best_iteration": 0,
+        "total_iterations": 0,
+        "orbital_shadow_iou": 0.17711,
+        "orbital_l1_reflectance": 0.26497,
+        "navcam_horizon_rmse_px": 23.062,
+        "slip_longitudinal_mae": 0.08126,
+        "pitch_rmse_deg": 2.5915,
+        "roll_rmse_deg": 1.9824,
+        "composite_score": 0.55396
+      },
+      {
+        "site_id": "jezero_s47_d4170_5544_sol0999",
+        "segment_index": 6,
+        "method_key": "local_vlm_base",
+        "method_label": "Local VLM (Base Skills)",
+        "best_iteration": 1,
+        "total_iterations": 3,
+        "orbital_shadow_iou": 0.16822,
+        "orbital_l1_reflectance": 0.26812,
+        "navcam_horizon_rmse_px": 23.078,
+        "slip_longitudinal_mae": 0.15633,
+        "pitch_rmse_deg": 2.5752,
+        "roll_rmse_deg": 1.9829,
+        "composite_score": 0.49771
+      },
+      {
+        "site_id": "jezero_s47_d4170_5544_sol0999",
+        "segment_index": 6,
+        "method_key": "local_vlm_evolved",
+        "method_label": "Local VLM (Evolved Skills)",
+        "best_iteration": 2,
+        "total_iterations": 3,
+        "orbital_shadow_iou": 0.13522,
+        "orbital_l1_reflectance": 0.26567,
+        "navcam_horizon_rmse_px": 23.98,
+        "slip_longitudinal_mae": 0.04004,
+        "pitch_rmse_deg": 2.6273,
+        "roll_rmse_deg": 2.0212,
+        "composite_score": 0.57392
+      },
+      {
+        "site_id": "jezero_s51_d1072_1916_sol1101",
+        "segment_index": 7,
+        "method_key": "baseline_bare",
+        "method_label": "Bare DTM",
+        "best_iteration": 0,
+        "total_iterations": 0,
+        "orbital_shadow_iou": 0.0,
+        "orbital_l1_reflectance": 0.25873,
+        "navcam_horizon_rmse_px": 92.877,
+        "slip_longitudinal_mae": 0.11755,
+        "pitch_rmse_deg": 2.5321,
+        "roll_rmse_deg": 2.3659,
+        "composite_score": 0.34995
+      },
+      {
+        "site_id": "jezero_s51_d1072_1916_sol1101",
+        "segment_index": 7,
+        "method_key": "baseline_naive_cv",
+        "method_label": "Static CV",
+        "best_iteration": 0,
+        "total_iterations": 0,
+        "orbital_shadow_iou": 0.1454,
+        "orbital_l1_reflectance": 0.25878,
+        "navcam_horizon_rmse_px": 93.423,
+        "slip_longitudinal_mae": 0.11755,
+        "pitch_rmse_deg": 2.5321,
+        "roll_rmse_deg": 2.3659,
+        "composite_score": 0.43454
+      },
+      {
+        "site_id": "jezero_s51_d1072_1916_sol1101",
+        "segment_index": 7,
+        "method_key": "local_vlm_base",
+        "method_label": "Local VLM (Base Skills)",
+        "best_iteration": 3,
+        "total_iterations": 3,
+        "orbital_shadow_iou": 0.15096,
+        "orbital_l1_reflectance": 0.25841,
+        "navcam_horizon_rmse_px": 93.468,
+        "slip_longitudinal_mae": 0.10788,
+        "pitch_rmse_deg": 2.4758,
+        "roll_rmse_deg": 2.2285,
+        "composite_score": 0.44494
+      },
+      {
+        "site_id": "jezero_s51_d1072_1916_sol1101",
+        "segment_index": 7,
+        "method_key": "local_vlm_evolved",
+        "method_label": "Local VLM (Evolved Skills)",
+        "best_iteration": 0,
+        "total_iterations": 3,
+        "orbital_shadow_iou": 0.11716,
+        "orbital_l1_reflectance": 0.25988,
+        "navcam_horizon_rmse_px": 94.22,
+        "slip_longitudinal_mae": 0.01957,
+        "pitch_rmse_deg": 2.5361,
+        "roll_rmse_deg": 2.505,
+        "composite_score": 0.52308
+      }
+    ]
+  },
+  "benchmark_reports": {
+    "blind_leaderboard": {
+      "arm_summary": {
+        "bare_dtm": {
+          "n_sites": 10,
+          "slip_mae_mean": 0.25538,
+          "slip_mae_median": 0.21459,
+          "slip_mae_std": 0.15185,
+          "pitch_rmse_mean": 2.675,
+          "pitch_r_mean": 0.3086,
+          "roll_rmse_mean": 1.8237,
+          "roll_r_mean": 0.727,
+          "outcrop_iou_mean": 0.0,
+          "raw_iou_mean": 0.0,
+          "l1_reflectance_mean": 0.28915,
+          "composite_mean": 0.26092,
+          "composite_std": 0.07279,
+          "nan_total": 0
+        },
+        "naive_cv": {
+          "n_sites": 10,
+          "slip_mae_mean": 0.26702,
+          "slip_mae_median": 0.21459,
+          "slip_mae_std": 0.15003,
+          "pitch_rmse_mean": 3.0871,
+          "pitch_r_mean": 0.2253,
+          "roll_rmse_mean": 1.8204,
+          "roll_r_mean": 0.6458,
+          "outcrop_iou_mean": 0.16007,
+          "raw_iou_mean": 0.16003,
+          "l1_reflectance_mean": 0.27861,
+          "composite_mean": 0.36207,
+          "composite_std": 0.11738,
+          "nan_total": 0
+        },
+        "local_vlm_base": {
+          "n_sites": 10,
+          "slip_mae_mean": 0.27411,
+          "slip_mae_median": 0.21459,
+          "slip_mae_std": 0.16028,
+          "pitch_rmse_mean": 2.9023,
+          "pitch_r_mean": 0.273,
+          "roll_rmse_mean": 1.671,
+          "roll_r_mean": 0.7275,
+          "outcrop_iou_mean": 0.16395,
+          "raw_iou_mean": 0.16223,
+          "l1_reflectance_mean": 0.27869,
+          "composite_mean": 0.37309,
+          "composite_std": 0.10537,
+          "nan_total": 0
+        },
+        "local_vlm_evolved": {
+          "n_sites": 10,
+          "slip_mae_mean": 0.12433,
+          "slip_mae_median": 0.09462,
+          "slip_mae_std": 0.0959,
+          "pitch_rmse_mean": 13.1489,
+          "pitch_r_mean": 0.3351,
+          "roll_rmse_mean": 10.8469,
+          "roll_r_mean": 0.6181,
+          "outcrop_iou_mean": 0.08602,
+          "raw_iou_mean": 0.0813,
+          "l1_reflectance_mean": 0.28518,
+          "composite_mean": 0.36558,
+          "composite_std": 0.08085,
+          "nan_total": 0
+        }
+      },
+      "significance_tests": {
+        "local_vlm_evolved_vs_bare_dtm": {
+          "slip_longitudinal_mae": {
+            "n_pairs": 10,
+            "mean_improvement": 0.13105,
+            "median_improvement": 0.10395,
+            "wins_ties_losses": [
+              9,
+              0,
+              1
+            ],
+            "wilcoxon_stat": 6.0,
+            "wilcoxon_p_two_sided": 0.027344,
+            "bootstrap_95ci": [
+              0.0383,
+              0.22573
+            ],
+            "bootstrap_p_two_sided": 0.0046
+          },
+          "composite_score": {
+            "n_pairs": 10,
+            "mean_improvement": 0.10467,
+            "median_improvement": 0.10539,
+            "wins_ties_losses": [
+              9,
+              0,
+              1
+            ],
+            "wilcoxon_stat": 1.0,
+            "wilcoxon_p_two_sided": 0.003906,
+            "bootstrap_95ci": [
+              0.05579,
+              0.14916
+            ],
+            "bootstrap_p_two_sided": 0.0
+          },
+          "outcrop_boulder_shadow_iou": {
+            "n_pairs": 10,
+            "mean_improvement": 0.08602,
+            "median_improvement": 0.07122,
+            "wins_ties_losses": [
+              10,
+              0,
+              0
+            ],
+            "wilcoxon_stat": 0.0,
+            "wilcoxon_p_two_sided": 0.001953,
+            "bootstrap_95ci": [
+              0.0523,
+              0.12111
+            ],
+            "bootstrap_p_two_sided": 0.0
+          },
+          "pitch_rmse_deg": {
+            "n_pairs": 10,
+            "mean_improvement": -10.47385,
+            "median_improvement": 0.17935,
+            "wins_ties_losses": [
+              7,
+              0,
+              3
+            ],
+            "wilcoxon_stat": 26.0,
+            "wilcoxon_p_two_sided": 0.921875,
+            "bootstrap_95ci": [
+              -28.3801,
+              0.35491
+            ],
+            "bootstrap_p_two_sided": 0.2008
+          }
+        },
+        "local_vlm_evolved_vs_naive_cv": {
+          "slip_longitudinal_mae": {
+            "n_pairs": 10,
+            "mean_improvement": 0.14269,
+            "median_improvement": 0.12339,
+            "wins_ties_losses": [
+              9,
+              0,
+              1
+            ],
+            "wilcoxon_stat": 3.0,
+            "wilcoxon_p_two_sided": 0.009766,
+            "bootstrap_95ci": [
+              0.06417,
+              0.22914
+            ],
+            "bootstrap_p_two_sided": 0.0004
+          },
+          "composite_score": {
+            "n_pairs": 10,
+            "mean_improvement": 0.00352,
+            "median_improvement": 0.02637,
+            "wins_ties_losses": [
+              6,
+              0,
+              4
+            ],
+            "wilcoxon_stat": 22.0,
+            "wilcoxon_p_two_sided": 0.625,
+            "bootstrap_95ci": [
+              -0.05321,
+              0.0541
+            ],
+            "bootstrap_p_two_sided": 0.8662
+          },
+          "outcrop_boulder_shadow_iou": {
+            "n_pairs": 10,
+            "mean_improvement": -0.07405,
+            "median_improvement": -0.08996,
+            "wins_ties_losses": [
+              1,
+              0,
+              9
+            ],
+            "wilcoxon_stat": 1.0,
+            "wilcoxon_p_two_sided": 0.003906,
+            "bootstrap_95ci": [
+              -0.10963,
+              -0.0404
+            ],
+            "bootstrap_p_two_sided": 0.0
+          },
+          "pitch_rmse_deg": {
+            "n_pairs": 10,
+            "mean_improvement": -10.06176,
+            "median_improvement": 0.1816,
+            "wins_ties_losses": [
+              7,
+              0,
+              3
+            ],
+            "wilcoxon_stat": 26.0,
+            "wilcoxon_p_two_sided": 0.921875,
+            "bootstrap_95ci": [
+              -28.16427,
+              0.73158
+            ],
+            "bootstrap_p_two_sided": 0.2062
+          }
+        },
+        "local_vlm_evolved_vs_local_vlm_base": {
+          "slip_longitudinal_mae": {
+            "n_pairs": 10,
+            "mean_improvement": 0.14978,
+            "median_improvement": 0.14096,
+            "wins_ties_losses": [
+              9,
+              0,
+              1
+            ],
+            "wilcoxon_stat": 3.0,
+            "wilcoxon_p_two_sided": 0.009766,
+            "bootstrap_95ci": [
+              0.07052,
+              0.2363
+            ],
+            "bootstrap_p_two_sided": 0.0002
+          },
+          "composite_score": {
+            "n_pairs": 10,
+            "mean_improvement": -0.00751,
+            "median_improvement": 0.02014,
+            "wins_ties_losses": [
+              6,
+              0,
+              4
+            ],
+            "wilcoxon_stat": 24.0,
+            "wilcoxon_p_two_sided": 0.769531,
+            "bootstrap_95ci": [
+              -0.05937,
+              0.03623
+            ],
+            "bootstrap_p_two_sided": 0.8222
+          },
+          "outcrop_boulder_shadow_iou": {
+            "n_pairs": 10,
+            "mean_improvement": -0.07793,
+            "median_improvement": -0.09171,
+            "wins_ties_losses": [
+              1,
+              0,
+              9
+            ],
+            "wilcoxon_stat": 1.0,
+            "wilcoxon_p_two_sided": 0.003906,
+            "bootstrap_95ci": [
+              -0.11227,
+              -0.04496
+            ],
+            "bootstrap_p_two_sided": 0.0
+          },
+          "pitch_rmse_deg": {
+            "n_pairs": 10,
+            "mean_improvement": -10.24659,
+            "median_improvement": 0.1816,
+            "wins_ties_losses": [
+              7,
+              0,
+              3
+            ],
+            "wilcoxon_stat": 26.0,
+            "wilcoxon_p_two_sided": 0.921875,
+            "bootstrap_95ci": [
+              -28.16427,
+              0.36858
+            ],
+            "bootstrap_p_two_sided": 0.2024
+          }
+        }
+      }
+    },
+    "crm_sph": {
+      "summary": {
+        "n_sites_total": 6,
+        "n_compiled_train_evolve_sites": 5,
+        "n_tar_hazard_strips": 1,
+        "slip_pearson_r": 0.9226,
+        "slip_pearson_p": 0.008745,
+        "slip_spearman_rho": 1.0,
+        "slip_spearman_p": 0.0,
+        "slip_mae": 0.12309,
+        "slip_rmse": 0.15703,
+        "regolith_5site_slip_pearson_r": 0.9973,
+        "regolith_5site_slip_mae": 0.08031,
+        "sinkage_pearson_r": 0.9985,
+        "sinkage_mae_cm": 0.164,
+        "mean_crm_wall_s": 107.39,
+        "mean_scm_wall_s": 0.853,
+        "mean_speedup_x": 125.9,
+        "max_vram_mb": 3140.0,
+        "mean_vram_mb": 970.3,
+        "total_nan_count": 0,
+        "blind_test_accessed": false
+      },
+      "sites": [
+        {
+          "seg_id": "seg_02",
+          "site_id": "jezero_s07_d1478_1830_sol0202",
+          "label": "South Seitah (Regolith)",
+          "regime": "compiled_train_evolve_regolith",
+          "geologic_unit": "cohesive_regolith",
+          "slope_deg": 3.924,
+          "slope_rule": "p90(|NASA_pitch_deg|)",
+          "bekker_k_phi": 2400000.0,
+          "bekker_cohesion_pa": 2200.0,
+          "bekker_phi_deg": 35.0,
+          "crm_young_modulus_pa": 768000.0,
+          "crm_cohesion_pa": 2200.0,
+          "crm_phi_deg": 35.0,
+          "scm_slip_mean": 0.06345,
+          "scm_slip_max": 0.09257,
+          "crm_slip_mean": 0.00799,
+          "crm_slip_max": 0.05401,
+          "slip_diff_crm_minus_scm": -0.05546,
+          "scm_sinkage_cm": 1.566,
+          "crm_sinkage_cm": 1.374,
+          "sinkage_diff_cm": -0.192,
+          "nasa_vo_slip_mean": 0.03152,
+          "nasa_vo_slip_peak": 0.40719,
+          "full_rover_scm_slip_mae": 0.13982,
+          "scm_wall_time_s": 0.854,
+          "crm_wall_time_s": 85.57,
+          "speedup_scm_over_crm": 100.2,
+          "crm_sph_particles": 7130,
+          "crm_wheel_bce_markers": 2373,
+          "vram_delta_mb": 60.0,
+          "crm_nan_count": 0,
+          "scm_nan_count": 0
+        },
+        {
+          "seg_id": "seg_06",
+          "site_id": "jezero_s47_d4170_5544_sol0999",
+          "label": "Neretva Delta Mid-Slope",
+          "regime": "compiled_train_evolve_regolith",
+          "geologic_unit": "cohesive_regolith",
+          "slope_deg": 7.875,
+          "slope_rule": "p90(|NASA_pitch_deg|)",
+          "bekker_k_phi": 3240000.0,
+          "bekker_cohesion_pa": 2970.0,
+          "bekker_phi_deg": 37.5,
+          "crm_young_modulus_pa": 1036800.0,
+          "crm_cohesion_pa": 2970.0,
+          "crm_phi_deg": 37.5,
+          "scm_slip_mean": 0.10264,
+          "scm_slip_max": 0.17905,
+          "crm_slip_mean": 0.02798,
+          "crm_slip_max": 0.06954,
+          "slip_diff_crm_minus_scm": -0.07467,
+          "scm_sinkage_cm": 1.261,
+          "crm_sinkage_cm": 1.283,
+          "sinkage_diff_cm": 0.021,
+          "nasa_vo_slip_mean": 0.06421,
+          "nasa_vo_slip_peak": 0.42341,
+          "full_rover_scm_slip_mae": 0.04004,
+          "scm_wall_time_s": 0.838,
+          "crm_wall_time_s": 107.85,
+          "speedup_scm_over_crm": 128.6,
+          "crm_sph_particles": 7130,
+          "crm_wheel_bce_markers": 2373,
+          "vram_delta_mb": 3140.0,
+          "crm_nan_count": 0,
+          "scm_nan_count": 0
+        },
+        {
+          "seg_id": "seg_08",
+          "site_id": "jezero_s52_d952_1336_sol1140",
+          "label": "Margin Outcrop",
+          "regime": "compiled_train_evolve_regolith",
+          "geologic_unit": "cohesive_regolith",
+          "slope_deg": 8.292,
+          "slope_rule": "p90(|NASA_pitch_deg|)",
+          "bekker_k_phi": 2400000.0,
+          "bekker_cohesion_pa": 2200.0,
+          "bekker_phi_deg": 35.0,
+          "crm_young_modulus_pa": 768000.0,
+          "crm_cohesion_pa": 2200.0,
+          "crm_phi_deg": 35.0,
+          "scm_slip_mean": 0.11807,
+          "scm_slip_max": 0.21968,
+          "crm_slip_mean": 0.0424,
+          "crm_slip_max": 0.07018,
+          "slip_diff_crm_minus_scm": -0.07567,
+          "scm_sinkage_cm": 1.571,
+          "crm_sinkage_cm": 1.447,
+          "sinkage_diff_cm": -0.125,
+          "nasa_vo_slip_mean": 0.08658,
+          "nasa_vo_slip_peak": 0.25989,
+          "full_rover_scm_slip_mae": 0.02312,
+          "scm_wall_time_s": 0.846,
+          "crm_wall_time_s": 131.29,
+          "speedup_scm_over_crm": 155.2,
+          "crm_sph_particles": 7130,
+          "crm_wheel_bce_markers": 2373,
+          "vram_delta_mb": 2442.0,
+          "crm_nan_count": 0,
+          "scm_nan_count": 0
+        },
+        {
+          "seg_id": "seg_07",
+          "site_id": "jezero_s51_d1072_1916_sol1101",
+          "label": "High-Slip Ramp (72.5% peak)",
+          "regime": "compiled_train_evolve_regolith",
+          "geologic_unit": "cohesive_regolith",
+          "slope_deg": 8.816,
+          "slope_rule": "p90(|NASA_pitch_deg|)",
+          "bekker_k_phi": 2400000.0,
+          "bekker_cohesion_pa": 2200.0,
+          "bekker_phi_deg": 35.0,
+          "crm_young_modulus_pa": 768000.0,
+          "crm_cohesion_pa": 2200.0,
+          "crm_phi_deg": 35.0,
+          "scm_slip_mean": 0.12531,
+          "scm_slip_max": 0.22957,
+          "crm_slip_mean": 0.04812,
+          "crm_slip_max": 0.08816,
+          "slip_diff_crm_minus_scm": -0.07718,
+          "scm_sinkage_cm": 1.567,
+          "crm_sinkage_cm": 1.451,
+          "sinkage_diff_cm": -0.116,
+          "nasa_vo_slip_mean": 0.05924,
+          "nasa_vo_slip_peak": 0.72529,
+          "full_rover_scm_slip_mae": 0.01957,
+          "scm_wall_time_s": 0.826,
+          "crm_wall_time_s": 86.75,
+          "speedup_scm_over_crm": 105.0,
+          "crm_sph_particles": 7130,
+          "crm_wheel_bce_markers": 2373,
+          "vram_delta_mb": 60.0,
+          "crm_nan_count": 0,
+          "scm_nan_count": 0
+        },
+        {
+          "seg_id": "seg_02_tar",
+          "site_id": "jezero_s07_tar_megaripple_flank",
+          "label": "South Seitah TAR Megaripple Flank",
+          "regime": "tar_megaripple_stress_test",
+          "geologic_unit": "tar_megaripple",
+          "slope_deg": 10.5,
+          "slope_rule": "TAR ripple flank hazard (10.5 deg)",
+          "bekker_k_phi": 380000.0,
+          "bekker_cohesion_pa": 75.0,
+          "bekker_phi_deg": 25.5,
+          "crm_young_modulus_pa": 350000.0,
+          "crm_cohesion_pa": 150.0,
+          "crm_phi_deg": 25.5,
+          "scm_slip_mean": 0.34818,
+          "scm_slip_max": 0.58671,
+          "crm_slip_mean": 0.68516,
+          "crm_slip_max": 0.7451,
+          "slip_diff_crm_minus_scm": 0.33698,
+          "scm_sinkage_cm": 7.282,
+          "crm_sinkage_cm": 7.648,
+          "sinkage_diff_cm": 0.367,
+          "nasa_vo_slip_mean": 0.407,
+          "nasa_vo_slip_peak": 0.407,
+          "full_rover_scm_slip_mae": null,
+          "scm_wall_time_s": 0.895,
+          "crm_wall_time_s": 109.03,
+          "speedup_scm_over_crm": 121.9,
+          "crm_sph_particles": 7130,
+          "crm_wheel_bce_markers": 2373,
+          "vram_delta_mb": 60.0,
+          "crm_nan_count": 0,
+          "scm_nan_count": 0
+        },
+        {
+          "seg_id": "seg_03",
+          "site_id": "jezero_s33_d12_396_sol0698",
+          "label": "Steep Delta Ramp",
+          "regime": "compiled_train_evolve_regolith",
+          "geologic_unit": "cohesive_regolith",
+          "slope_deg": 19.419,
+          "slope_rule": "p90(|NASA_pitch_deg|)",
+          "bekker_k_phi": 3500000.0,
+          "bekker_cohesion_pa": 4000.0,
+          "bekker_phi_deg": 38.0,
+          "crm_young_modulus_pa": 1120000.0,
+          "crm_cohesion_pa": 4000.0,
+          "crm_phi_deg": 38.0,
+          "scm_slip_mean": 0.21832,
+          "scm_slip_max": 0.28794,
+          "crm_slip_mean": 0.09974,
+          "crm_slip_max": 0.15875,
+          "slip_diff_crm_minus_scm": -0.11859,
+          "scm_sinkage_cm": 1.166,
+          "crm_sinkage_cm": 1.332,
+          "sinkage_diff_cm": 0.166,
+          "nasa_vo_slip_mean": 0.11107,
+          "nasa_vo_slip_peak": 0.81984,
+          "full_rover_scm_slip_mae": 0.13931,
+          "scm_wall_time_s": 0.857,
+          "crm_wall_time_s": 123.85,
+          "speedup_scm_over_crm": 144.6,
+          "crm_sph_particles": 7130,
+          "crm_wheel_bce_markers": 2373,
+          "vram_delta_mb": 60.0,
+          "crm_nan_count": 0,
+          "scm_nan_count": 0
+        }
+      ]
+    },
+    "mujoco_mjx": {
+      "export": {
+        "site_id": "jezero_s33_d12_396_sol0698",
+        "body": "mars",
+        "gravity_mps2": 3.72076,
+        "hfield_shape": [
+          149,
+          149
+        ],
+        "dtm_extent_m": [
+          149.0,
+          149.0
+        ],
+        "dtm_relief_m": 30.199,
+        "boulders_exported": 32,
+        "soil_unit_mapped": "fractured_pavement",
+        "mjcf_friction": [
+          0.8194,
+          0.01229,
+          0.00655
+        ],
+        "mjcf_solref": [
+          0.032,
+          1.05
+        ],
+        "rover_total_mass_kg": 1024.0
+      },
+      "benchmark": {
+        "jax_version": "0.4.35",
+        "mujoco_version": "3.3.7",
+        "jax_device": "cuda:0",
+        "gpu_info": {
+          "cuda_visible_devices": "2",
+          "gpu_index": "2",
+          "gpu_name": "NVIDIA L40",
+          "vram_used_mb": 23749.0,
+          "vram_free_mb": 21636.0,
+          "vram_total_mb": 46068.0
+        },
+        "process_vram_mb": 626.0,
+        "num_envs": 256,
+        "num_steps": 200,
+        "total_env_steps": 51200,
+        "timestep_s": 0.01,
+        "jit_compile_s": 11.073,
+        "steady_rollout_s": 6.6691,
+        "env_steps_per_sec": 7677.2,
+        "aggregate_realtime_factor": 76.8,
+        "nan_count": 0,
+        "median_xy_displacement_m": 1.577,
+        "p95_xy_displacement_m": 9.208,
+        "mean_final_z_m": 11.186,
+        "passed_validation_gate": true
+      },
+      "passed": true
+    },
+    "lunar_report": {
+      "site_id": "lunar_shackleton_ridge_89p5s",
+      "body": "moon",
+      "data_split": "lunar_zeroshot",
+      "region": "Shackleton - de Gerlache Connecting Ridge (Artemis III South Pole)",
+      "center_lat_deg": -89.548189,
+      "center_lon_deg": 219.048419,
+      "gravity_mps2": 1.625,
+      "sun_az_deg": 8.89,
+      "sun_el_deg": 1.1793,
+      "incidence_deg": 88.8207,
+      "traverse_source": "synthetic_mission_test_traverse",
+      "is_ground_telemetry": false,
+      "boulders_compiled": 24,
+      "boulders_rendered": 24,
+      "rendering": {
+        "variant_used": "cuda_ad_rgb",
+        "optix_cuda_active": true,
+        "orbital_warmup_s": 0.2647,
+        "orbital_render_time_s": 0.0093,
+        "process_vram_mb": 514.0,
+        "grazing_shadow_fraction": 0.0165,
+        "cameras": [
+          {
+            "camera_id": "cam_01_ridge_ascent_crosslight",
+            "render_time_s": 0.0464
+          },
+          {
+            "camera_id": "cam_02_crest_grazing_shadows",
+            "render_time_s": 0.043
+          }
+        ]
+      },
+      "viper_lunar_scm": {
+        "dtm_path": "data/lunar_shackleton/shackleton_100m_dtm.tif",
+        "rover_type": "viper",
+        "pychrono_version": "9.0.1",
+        "gravity_mps2": 1.625,
+        "target_distance_m": 35.313943891015626,
+        "distance_traveled_m": 33.839838646303456,
+        "path_length_m": 35.313943891015626,
+        "final_waypoint_dist_m": 1.5993008998505578,
+        "reached_final_waypoint": true,
+        "sim_time_s": 62.69599999998701,
+        "wall_time_s": 16.31189065799117,
+        "realtime_factor": 3.8435765242989985,
+        "gpu_vram_mb": 0.0,
+        "scm_delta_m": 0.08,
+        "moving_patch_m": [
+          4.0,
+          3.5,
+          1.5
+        ],
+        "soil_callback_active": true,
+        "soil_callback_calls": 1059870,
+        "soil_unit_coverage": {
+          "lunar_highland_regolith": 1.0
+        },
+        "boulders_requested": 24,
+        "boulders_placed": 23,
+        "boulders_skipped_spawn": 1,
+        "rover_total_mass_kg": 451.33393041484555,
+        "rover_wheel_radius_m": 0.29,
+        "mean_slip_ratio": 0.15243440789473683,
+        "p95_slip_ratio": 0.2222534999999999,
+        "max_slip_ratio": 0.33434,
+        "mean_sinkage_m": 0.01325657894736842,
+        "max_sinkage_m": 0.02296,
+        "pitch_mean_deg": 9.65628717105263,
+        "pitch_std_deg": 1.4773099340746616,
+        "pitch_min_deg": 7.183,
+        "pitch_max_deg": 11.8255,
+        "roll_mean_deg": 1.7723532894736842,
+        "roll_std_deg": 2.496808696495804,
+        "roll_min_deg": -4.0508,
+        "roll_max_deg": 4.851,
+        "dtm_relief_m": 18.578369140625,
+        "dtm_height_error_rms_m": 0.005314581368440767,
+        "nan_count": 0,
+        "tunneling_detected": false,
+        "flipped_over": false,
+        "passed_validation_gate": true,
+        "waypoints_count": 15,
+        "notes": [
+          "SCM terrain initialized via mesh; 9-pt height RMS diff = 0.0053 m",
+          "SCM AddActiveDomain activated: 4.0x3.5x1.5 m"
+        ]
+      },
+      "mars_gravity_counterfactual_scm": {
+        "gravity_mps2": 3.72076,
+        "distance_traveled_m": 33.823,
+        "reached_final_waypoint": true,
+        "mean_slip_ratio": 0.15139,
+        "max_slip_ratio": 0.27343,
+        "mean_sinkage_m": 0.02368,
+        "wall_time_s": 16.09
+      },
+      "gravity_counterfactual_delta": {
+        "slip_delta_moon_minus_mars": 0.00104,
+        "sinkage_ratio_mars_over_moon": 1.786
+      },
+      "passed_lunar_zeroshot": true
+    }
+  },
+  "science_reports": {
+    "gale_cross_mission": {
+      "n_sites": 20,
+      "arms": {
+        "bare_dtm": {
+          "n_sites": 20,
+          "source_arm": "bare_dtm",
+          "slip_mae_mean": 0.17171,
+          "slip_mae_std": 0.19679,
+          "slip_mae_median": 0.08702,
+          "pitch_rmse_mean": 3.858,
+          "pitch_r_mean": 0.5542,
+          "roll_rmse_mean": 2.736,
+          "roll_r_mean": 0.6291,
+          "orbital_l1_mean": 0.15843,
+          "outcrop_iou_mean": 0.00598,
+          "raw_iou_mean": 0.00619,
+          "hazard_detection": {
+            "threshold": 0.2,
+            "n_positive": 9,
+            "n_negative": 11,
+            "tp": 7,
+            "fp": 3,
+            "fn": 2,
+            "tn": 8,
+            "precision": 0.7,
+            "recall": 0.7778,
+            "f1": 0.7368,
+            "roc_auc": 0.9192
+          },
+          "nan_total": 0
+        },
+        "static_cv": {
+          "n_sites": 20,
+          "source_arm": "naive_cv",
+          "slip_mae_mean": 0.20003,
+          "slip_mae_std": 0.21659,
+          "slip_mae_median": 0.09245,
+          "pitch_rmse_mean": 5.104,
+          "pitch_r_mean": 0.5379,
+          "roll_rmse_mean": 3.412,
+          "roll_r_mean": 0.5989,
+          "orbital_l1_mean": 0.15843,
+          "outcrop_iou_mean": 0.11561,
+          "raw_iou_mean": 0.11516,
+          "hazard_detection": {
+            "threshold": 0.2,
+            "n_positive": 9,
+            "n_negative": 11,
+            "tp": 8,
+            "fp": 4,
+            "fn": 1,
+            "tn": 7,
+            "precision": 0.6667,
+            "recall": 0.8889,
+            "f1": 0.7619,
+            "roc_auc": 0.8586
+          },
+          "nan_total": 0
+        },
+        "const_soil": {
+          "n_sites": 20,
+          "source_arm": "const_fractured_pavement_scm",
+          "slip_mae_mean": 0.10307,
+          "slip_mae_std": 0.09637,
+          "slip_mae_median": 0.06205,
+          "pitch_rmse_mean": 3.989,
+          "pitch_r_mean": 0.5095,
+          "roll_rmse_mean": 2.7,
+          "roll_r_mean": 0.6564,
+          "orbital_l1_mean": 0.15843,
+          "outcrop_iou_mean": 0.00598,
+          "raw_iou_mean": 0.00619,
+          "hazard_detection": {
+            "threshold": 0.2,
+            "n_positive": 9,
+            "n_negative": 11,
+            "tp": 4,
+            "fp": 1,
+            "fn": 5,
+            "tn": 10,
+            "precision": 0.8,
+            "recall": 0.4444,
+            "f1": 0.5714,
+            "roc_auc": 0.7576
+          },
+          "nan_total": 0
+        },
+        "no_ti_sfs": {
+          "n_sites": 20,
+          "source_arm": "astrocompile_no_ti_sfs",
+          "slip_mae_mean": 0.1111,
+          "slip_mae_std": 0.09767,
+          "slip_mae_median": 0.07604,
+          "pitch_rmse_mean": 3.901,
+          "pitch_r_mean": 0.4662,
+          "roll_rmse_mean": 2.813,
+          "roll_r_mean": 0.6272,
+          "orbital_l1_mean": 0.15843,
+          "outcrop_iou_mean": 0.09347,
+          "raw_iou_mean": 0.0921,
+          "hazard_detection": {
+            "threshold": 0.2,
+            "n_positive": 9,
+            "n_negative": 11,
+            "tp": 4,
+            "fp": 2,
+            "fn": 5,
+            "tn": 9,
+            "precision": 0.6667,
+            "recall": 0.4444,
+            "f1": 0.5333,
+            "roc_auc": 0.7677
+          },
+          "nan_total": 0
+        },
+        "astrocompile": {
+          "n_sites": 20,
+          "source_arm": "astrocompile_full",
+          "slip_mae_mean": 0.1161,
+          "slip_mae_std": 0.1097,
+          "slip_mae_median": 0.08256,
+          "pitch_rmse_mean": 5.113,
+          "pitch_r_mean": 0.4897,
+          "roll_rmse_mean": 3.123,
+          "roll_r_mean": 0.6711,
+          "orbital_l1_mean": 0.05848,
+          "outcrop_iou_mean": 0.02386,
+          "raw_iou_mean": 0.02431,
+          "hazard_detection": {
+            "threshold": 0.2,
+            "n_positive": 9,
+            "n_negative": 11,
+            "tp": 7,
+            "fp": 4,
+            "fn": 2,
+            "tn": 7,
+            "precision": 0.6364,
+            "recall": 0.7778,
+            "f1": 0.7,
+            "roc_auc": 0.8081
+          },
+          "nan_total": 0
+        }
+      }
+    },
+    "lunar_mission_study": {
+      "routes": {
+        "geometric": {
+          "path_length_3d_m": 381.82,
+          "corridor_mean_illumination_pct": 51.37,
+          "corridor_max_eclipse_hr": 373.7,
+          "battery_soc_after_max_eclipse_pct": 0.35,
+          "battery_survivable_viper": false,
+          "pred_p95_slip_pct": 29.4,
+          "mean_diviner_ra_pct": 0.825
+        },
+        "solar_only": {
+          "path_length_3d_m": 401.94,
+          "corridor_mean_illumination_pct": 53.95,
+          "corridor_max_eclipse_hr": 356.6,
+          "battery_soc_after_max_eclipse_pct": 4.9,
+          "battery_survivable_viper": false,
+          "pred_p95_slip_pct": 23.39,
+          "mean_diviner_ra_pct": 0.826
+        },
+        "terrain_only": {
+          "path_length_3d_m": 422.57,
+          "corridor_mean_illumination_pct": 53.91,
+          "corridor_max_eclipse_hr": 357.5,
+          "battery_soc_after_max_eclipse_pct": 4.67,
+          "battery_survivable_viper": false,
+          "pred_p95_slip_pct": 19.89,
+          "mean_diviner_ra_pct": 0.807
+        },
+        "astrocompile": {
+          "path_length_3d_m": 411.97,
+          "corridor_mean_illumination_pct": 54.03,
+          "corridor_max_eclipse_hr": 353.2,
+          "battery_soc_after_max_eclipse_pct": 5.81,
+          "battery_survivable_viper": true,
+          "pred_p95_slip_pct": 19.95,
+          "mean_diviner_ra_pct": 0.812
+        }
+      }
+    }
+  }
+}

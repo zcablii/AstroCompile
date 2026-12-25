@@ -1,0 +1,171 @@
+{
+  "schema_version": "2.0.0",
+  "generated_utc": "2026-12-23T08:14:46+00:00",
+  "site_id": "lunar_shackleton_ridge_1km",
+  "center_lat_deg": -89.549425,
+  "center_lon_deg": 220.818258,
+  "polar_stereo_center_xy_m": [
+    -8931.0,
+    -10340.0
+  ],
+  "diviner_slices_loaded": 16,
+  "diviner_summer_slices": 8,
+  "diviner_winter_slices": 8,
+  "tbol_min_k": 60.39,
+  "tbol_min_mean_k": 67.74,
+  "tbol_max_k": 271.43,
+  "tbol_max_mean_k": 263.29,
+  "tbol_mean_k": 136.19,
+  "tbol_diurnal_amp_mean_k": 195.55,
+  "h_param_mean_m": 0.0837,
+  "h_param_min_m": 0.0714,
+  "h_param_max_m": 0.101,
+  "ra_mean_frac": 0.01119,
+  "ra_p95_frac": 0.01556,
+  "ra_max_frac": 0.04704,
+  "polar_methodology_note": "Bandfield et al. (2011) cylindrical Diviner RA (`dgdr_ra_avg_cyl_128`) terminates at 80 deg S (PDS MINIMUM_LATITUDE=-80). At -89.55 deg S Shackleton Ridge, bolometric T_min/T_max/T_mean are streamed directly from NASA PDS Diviner 240 m South Polar Cumulative Products (`PCP_AVG_TBOL_POLS_SUM/WIN_LTIM*_240.TAB`, Williams et al. 2019), H-parameter [m] is physically inverted from observed nocturnal/winter cooling retention (Hayne et al. 2017 calibration), and polar Rock Abundance fuses Diviner winter thermal excess with 1.2 m/px LROC NAC boulder-shadow density.",
+  "files": {
+    "diviner_ra_1km.tif": {
+      "bytes": 1071708,
+      "sha256": "28f33daba0588aae0cb6d725f1fead7ebb26cd927e69bdcc6017c1c4e1ac38a6"
+    },
+    "diviner_h_param_1km.tif": {
+      "bytes": 1005553,
+      "sha256": "259602b66db0533f0abf460bc65ee9436d93908f5ca9913c6b1a633a605fe92c"
+    },
+    "diviner_tmin_1km.tif": {
+      "bytes": 642004,
+      "sha256": "00611431b603dc854850cf0a277bae3a5ecbae3f1f57357a2570d6f8f6e1db8b"
+    },
+    "diviner_tmax_1km.tif": {
+      "bytes": 867596,
+      "sha256": "2a60ff6789ef7fe400e5b3a4e8dadb689de529aa51156e7acfbd09525fadac76"
+    },
+    "diviner_tmean_1km.tif": {
+      "bytes": 932130,
+      "sha256": "3da9cb196efa99ab3d18634e00b1d28dd9fef93a94a7f84f494eb2e678b36734"
+    }
+  },
+  "provenance": {
+    "diviner_pcp_base_url": "https://pds-geosciences.wustl.edu/lro/urn-nasa-pds-lro_diviner_derived1/data_derived_pcp/diurnal/ltim/pols/",
+    "diviner_prp_south_url": "https://pds-geosciences.wustl.edu/lro/urn-nasa-pds-lro_diviner_derived1/data_derived_prp/dlre_prp_south.tab",
+    "diviner_pcp_doi": "10.1029/2019JE006028",
+    "diviner_hayne_doi": "10.1002/2017JE005387",
+    "diviner_bandfield_doi": "10.1029/2011JE003866",
+    "license": "Public Domain (NASA PDS Geosciences Node / UCLA Diviner Team)"
+  },
+  "slice_stats": [
+    {
+      "slice": "sum_ltim01",
+      "n_raw_240m_cells": 127,
+      "tbol_min_k": 90.35,
+      "tbol_med_k": 228.81,
+      "tbol_max_k": 259.35
+    },
+    {
+      "slice": "sum_ltim13",
+      "n_raw_240m_cells": 130,
+      "tbol_min_k": 102.94,
+      "tbol_med_k": 261.04,
+      "tbol_max_k": 272.89
+    },
+    {
+      "slice": "sum_ltim25",
+      "n_raw_240m_cells": 109,
+      "tbol_min_k": 91.12,
+      "tbol_med_k": 239.62,
+      "tbol_max_k": 253.04
+    },
+    {
+      "slice": "sum_ltim37",
+      "n_raw_240m_cells": 38,
+      "tbol_min_k": 68.68,
+      "tbol_med_k": 103.33,
+      "tbol_max_k": 187.51
+    },
+    {
+      "slice": "sum_ltim49",
+      "n_raw_240m_cells": 39,
+      "tbol_min_k": 78.69,
+      "tbol_med_k": 93.54,
+      "tbol_max_k": 161.83
+    },
+    {
+      "slice": "sum_ltim61",
+      "n_raw_240m_cells": 39,
+      "tbol_min_k": 84.37,
+      "tbol_med_k": 152.27,
+      "tbol_max_k": 236.35
+    },
+    {
+      "slice": "sum_ltim73",
+      "n_raw_240m_cells": 132,
+      "tbol_min_k": 81.12,
+      "tbol_med_k": 99.67,
+      "tbol_max_k": 242.82
+    },
+    {
+      "slice": "sum_ltim85",
+      "n_raw_240m_cells": 131,
+      "tbol_min_k": 72.39,
+      "tbol_med_k": 132.35,
+      "tbol_max_k": 230.52
+    },
+    {
+      "slice": "win_ltim01",
+      "n_raw_240m_cells": 132,
+      "tbol_min_k": 48.81,
+      "tbol_med_k": 81.35,
+      "tbol_max_k": 192.9
+    },
+    {
+      "slice": "win_ltim13",
+      "n_raw_240m_cells": 132,
+      "tbol_min_k": 56.96,
+      "tbol_med_k": 135.55,
+      "tbol_max_k": 236.43
+    },
+    {
+      "slice": "win_ltim25",
+      "n_raw_240m_cells": 78,
+      "tbol_min_k": 58.2,
+      "tbol_med_k": 92.79,
+      "tbol_max_k": 182.2
+    },
+    {
+      "slice": "win_ltim37",
+      "n_raw_240m_cells": 21,
+      "tbol_min_k": 50.07,
+      "tbol_med_k": 59.38,
+      "tbol_max_k": 86.3
+    },
+    {
+      "slice": "win_ltim49",
+      "n_raw_240m_cells": 103,
+      "tbol_min_k": 67.97,
+      "tbol_med_k": 84.3,
+      "tbol_max_k": 160.06
+    },
+    {
+      "slice": "win_ltim61",
+      "n_raw_240m_cells": 121,
+      "tbol_min_k": 62.51,
+      "tbol_med_k": 71.65,
+      "tbol_max_k": 192.99
+    },
+    {
+      "slice": "win_ltim73",
+      "n_raw_240m_cells": 97,
+      "tbol_min_k": 69.87,
+      "tbol_med_k": 75.86,
+      "tbol_max_k": 217.17
+    },
+    {
+      "slice": "win_ltim85",
+      "n_raw_240m_cells": 130,
+      "tbol_min_k": 66.87,
+      "tbol_med_k": 88.57,
+      "tbol_max_k": 226.53
+    }
+  ]
+}

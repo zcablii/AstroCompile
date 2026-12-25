@@ -1,0 +1,969 @@
+{
+  "schema_version": "1.0.0",
+  "release_version": "1.0.0",
+  "project": "AstroCompile",
+  "benchmark": "AstroBench-40 (Jezero-20 + Gale-Curiosity-20 + Artemis-III 1 km Shackleton)",
+  "generated_utc": "2026-12-25T05:34:47+00:00",
+  "author": "Yuxuan Li (Nanyang Technological University, Singapore)",
+  "code_license": "PolyForm-Noncommercial-1.0.0 (Commercial License: COMMERCIAL_LICENSE.md)",
+  "generated_data_license": "CC-BY-NC-SA-4.0 (LICENSE-DATA; Commercial License: COMMERCIAL_LICENSE.md)",
+  "data_license": "100% Public Domain Upstream Planetary Data (NASA / USGS / JPL-Caltech / JHU-APL / ASU / UCLA / WUSTL PDS)",
+  "data_split_policy": {
+    "jezero_dev_segments": [
+      "seg_01",
+      "seg_02",
+      "seg_03",
+      "seg_04",
+      "seg_05",
+      "seg_06",
+      "seg_07",
+      "seg_08",
+      "seg_09",
+      "seg_10"
+    ],
+    "jezero_blind_segments": [
+      "seg_11",
+      "seg_12",
+      "seg_13",
+      "seg_14",
+      "seg_15",
+      "seg_16",
+      "seg_17",
+      "seg_18",
+      "seg_19",
+      "seg_20"
+    ],
+    "jezero_site_overlap": 0,
+    "gale_curiosity_segments": [
+      "gale_01",
+      "gale_02",
+      "gale_03",
+      "gale_04",
+      "gale_05",
+      "gale_06",
+      "gale_07",
+      "gale_08",
+      "gale_09",
+      "gale_10",
+      "gale_11",
+      "gale_12",
+      "gale_13",
+      "gale_14",
+      "gale_15",
+      "gale_16",
+      "gale_17",
+      "gale_18",
+      "gale_19",
+      "gale_20"
+    ],
+    "gale_distinct_pds_sites": 20,
+    "gale_site_overlap": 0,
+    "themis_ti_mars_coverage_frac": 1.0,
+    "lunar_traverse_disclosure": {
+      "site_id": "lunar_shackleton_ridge_1km",
+      "source": "synthetic_mission_test_traverse",
+      "is_ground_telemetry": false
+    }
+  },
+  "cryptographic_evaluation_anchors_sha256": {
+    "jezero_blind_compiled_manifest": "02f63fe0899da558e5059daec8d33466be6461d4ee920bf795941724f8ba0727",
+    "jezero_sealed_gt_manifest": "ae02f1be0611e804dbd7bbb66ae2306c2bc45929617611d7dd505619c26dc61f",
+    "jezero_blind_leaderboard": "7ae05934fd9657d527a53fbaeabdbf250981c89647182bf0c15fd4ee26152304",
+    "gale_cross_mission_eval": "452247bd8c4035ed18f4bd90f07dd99795d3e12225624ec6a63e134674bc59b1",
+    "lunar_708h_illumination": "02fa8231cf500737cf61eedba2303315bf6fb07e5ff021e6dc54007c14f2168a",
+    "lunar_mission_study": "0d732657de5c47203482a054e05305ebf9ac706db6c3a662051ec80f0a3f2a7a",
+    "hapke_sfs_31_sites": "0558ccc16d28715c4b75aafca08664d7202d95d43b3b80009b10be5e8b86684d",
+    "crm_sph_verification": "a5724168b3048c6355b9e34d7a2b25a2fd8f7d9610d27460252d49bb2848ab83",
+    "mujoco_mjx_benchmark": "bbcebf24154ea2102bfcd0dbbc6bcc4eb2fd048ab4273eb7681f0694760eeb1a"
+  },
+  "software_runtime_reference": {
+    "os": "Ubuntu 22.04 LTS (x86_64)",
+    "gpu_primary": "NVIDIA L40 (46 GB, Ada sm_89, CUDA 12.2)",
+    "gpu_local_vlm": "Two NVIDIA RTX 3090 (24 GB, Qwen/Qwen4-35B-A3B UD-Q4_K_M)",
+    "blender_cycles_optix": "4.2.23 LTS",
+    "python": "3.12.16",
+    "pychrono": "9.0.1",
+    "mitsuba": "3.6.4",
+    "mujoco": "3.3.7",
+    "jax": "0.4.35",
+    "rasterio": "1.5.2",
+    "pydantic": "2.14.4",
+    "pytest": "9.2.0"
+  },
+  "upstream_public_datasets": [
+    {
+      "id": "mars2020_rover_places",
+      "title": "NASA PDS4 Mars 2020 Rover PLACES Bundle (Release 17)",
+      "pds_lid": "urn:nasa:pds:mars2020_rover_places",
+      "provider": "NASA / JPL-Caltech & WUSTL PDS Geosciences Node",
+      "license": "Public Domain (NASA PDS Open Data)",
+      "role": "Perseverance VO wheel slip and attitude across 8,440 VO steps -> 20 disjoint Jezero sites.",
+      "urls": [
+        "https://pds-geosciences.wustl.edu/m2020/urn-nasa-pds-mars2020_rover_places/data_localizations/telemetry.csv",
+        "https://pds-geosciences.wustl.edu/m2020/urn-nasa-pds-mars2020_rover_places/data_localizations/best_tactical.csv",
+        "https://pds-geosciences.wustl.edu/m2020/urn-nasa-pds-mars2020_rover_places/data_localizations/best_interp.csv",
+        "https://pds-geosciences.wustl.edu/m2020/urn-nasa-pds-mars2020_rover_places/data_mechanisms/mech_drive.csv"
+      ]
+    },
+    {
+      "id": "msl_curiosity_rover_places",
+      "title": "NASA PDS4 Mars Science Laboratory (MSL) Curiosity Rover PLACES Bundle",
+      "pds_lid": "urn:nasa:pds:msl_rover_places",
+      "provider": "NASA / JPL-Caltech PDS Cartography & Imaging Sciences Node",
+      "license": "Public Domain (NASA PDS Open Data)",
+      "role": "Curiosity VO wheel slip and attitude in Gale Crater (32,672 VO steps -> 20 disjoint drives, Sol 123-3919).",
+      "urls": [
+        "https://pds-imaging.jpl.nasa.gov/data/msl/msl_places/data_localizations/telemetry.csv",
+        "https://pds-imaging.jpl.nasa.gov/data/msl/msl_places/data_localizations/localized_interp.csv",
+        "https://pds-imaging.jpl.nasa.gov/data/msl/msl_places/data_localizations/localized_pos.csv",
+        "https://mars.nasa.gov/api/v1/raw_image_items/"
+      ]
+    },
+    {
+      "id": "mars_odyssey_themis_ti_100m",
+      "title": "USGS/ASU Mars Odyssey THEMIS Quantitative Global Thermal Inertia Mosaic (32-bit, 100 m/px)",
+      "doi": "10.1029/2005JE002583",
+      "provider": "USGS Astrogeology Science Center & Arizona State University (Fergason et al. 2006)",
+      "license": "Public Domain (USGS / NASA PDS)",
+      "role": "100% Mars global quantitative thermal inertia [tiu] across all 40 Mars sites + MGS TES Bolometric Albedo (10.1029/2000JE001370).",
+      "urls": [
+        "https://asc-astropedia.s3.us-west-2.amazonaws.com/Mars/Odyssey/THEMIS-Global-Thermal-Inertia-Mosaic/Quantitative-32-Bit/THEMIS_TI_Mosaic_Quant_00N060E_100mpp.cub",
+        "https://asc-astropedia.s3.us-west-2.amazonaws.com/Mars/Odyssey/THEMIS-Global-Thermal-Inertia-Mosaic/Quantitative-32-Bit/THEMIS_TI_Mosaic_Quant_30S120E_100mpp.cub",
+        "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mars_MGS_TES_Albedo_mosaic_global_7410m.tif"
+      ]
+    },
+    {
+      "id": "mars2020_trn_hirise_ctx",
+      "title": "Mars 2020 TRN Jezero HiRISE (1 m DTM, 0.25 m Ortho) & CTX (20 m Far-Field DTM)",
+      "provider": "USGS Astrogeology Science Center & UArizona HiRISE Team",
+      "license": "Public Domain (USGS / NASA PDS)",
+      "role": "Jezero Crater 20 x 150 m orbital tiles, 10 x 1.5 km datum-tied CTX horizon skirts, & PDS3 solar geometry.",
+      "urls": [
+        "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/mars2020_trn/HiRISE/DTM_MOLAtopography_DeltaGeoid_Jezero_C_Edited_affine_1m_Eqc_latTs0_lon0.tif",
+        "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/mars2020_trn/HiRISE/ESP_045994_1985_Edited_affine_25cm_Eqc_latTs0_lon0.tif",
+        "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/mars2020_trn/CTX/JEZ_ctx_B_soc_008_DTM_MOLAtopography_DeltaGeoid_20m_Eqc_latTs0_lon0.tif",
+        "https://hirise-pds.lpl.arizona.edu/PDS/RDR/ESP/ORB_045900_045999/ESP_045994_1985/ESP_045994_1985_RED.LBL"
+      ]
+    },
+    {
+      "id": "msl_gale_hirise_merged",
+      "title": "USGS Mars MSL Gale Crater Merged 1 m DEM & 0.25 m Orthophoto Mosaics",
+      "provider": "USGS Astrogeology Science Center & UArizona HiRISE Team",
+      "license": "Public Domain (USGS / NASA PDS)",
+      "role": "Gale Crater 20 x 150 m orbital tiles, 20 x 1.5 km far-field DEM skirts, and HiRISE PDS3 solar geometry.",
+      "urls": [
+        "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/MSL_Gale_DEM_Mosaic_1m_v3.tif",
+        "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/MSL_Gale_Orthophoto_Mosaic_25cm_v3.tif",
+        "https://hirise-pds.lpl.arizona.edu/PDS/RDR/PSP/ORB_009600_009699/PSP_009650_1755/PSP_009650_1755_RED.LBL",
+        "https://hirise-pds.lpl.arizona.edu/PDS/RDR/ESP/ORB_023900_023999/ESP_023957_1755/ESP_023957_1755_RED.LBL"
+      ]
+    },
+    {
+      "id": "mro_crism_mtrdr",
+      "title": "MRO CRISM MTRDR 60-Band Hyperspectral Summary Parameter Cubes (Jezero Crater)",
+      "doi": "10.1002/2014JE004627",
+      "provider": "JHU/APL & WUSTL PDS Geosciences Node",
+      "license": "Public Domain (NASA PDS)",
+      "role": "6-band mineral summary sampling on FRT00005C5E (seg_01..08; Western Rim seg_09..20 explicitly NaN).",
+      "urls": [
+        "https://pds-geosciences.wustl.edu/mro/mro-m-crism-5-rdr-mptargeted-v1/mrocr_4001/mtrdr/2007/2007_139/frt00005c5e/frt00005c5e_07_sr166j_mtr3.lbl",
+        "https://pds-geosciences.wustl.edu/mro/mro-m-crism-5-rdr-mptargeted-v1/mrocr_4001/mtrdr/2007/2007_057/frt000047a3/frt000047a3_07_sr166j_mtr3.lbl",
+        "https://pds-geosciences.wustl.edu/mro/mro-m-crism-5-rdr-mptargeted-v1/mrocr_4001/mtrdr/2007/2007_029/hrl000040ff/hrl000040ff_07_sr183j_mtr3.lbl"
+      ]
+    },
+    {
+      "id": "lro_lroc_nac_and_lola_shackleton",
+      "title": "LRO LROC NAC Stereo DTM (`SHACKRDGE02`) & NASA GSFC PGDA LOLA 5 m South Pole DEM (`ldem_87s_5mpp`)",
+      "doi": "10.1016/j.pss.2020.105119",
+      "provider": "NASA / GSFC / ASU LROC Team & PGDA (Barker et al. 2021)",
+      "license": "Public Domain (NASA PDS / GSFC)",
+      "role": "Artemis III 1.0 km x 1.0 km Shackleton DTM (2 m/px) & Ortho (1 m/px) + 5.0 km LOLA far-field PSR horizon.",
+      "urls": [
+        "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/SHACKRDGE02/NAC_DTM_SHACKRDGE02_P895S2245.IMG",
+        "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/SHACKRDGE02/NAC_DTM_SHACKRDGE02_M139797542_120CM.IMG",
+        "https://pgda.gsfc.nasa.gov/data/LOLA_5mpp/87S/ldem_87s_5mpp.tif",
+        "https://pgda.gsfc.nasa.gov/products/81"
+      ]
+    },
+    {
+      "id": "lro_diviner_south_pole_pcp",
+      "title": "LRO Diviner South Pole 240 m Polar Cumulative Products (`PCP_AVG_TBOL_POLS_*_240`)",
+      "doi": "10.1029/2019JE006028",
+      "provider": "UCLA Diviner Team & WUSTL PDS Geosciences Node (Williams et al. 2019; Hayne et al. 2017)",
+      "license": "Public Domain (NASA PDS)",
+      "role": "16 summer/winter local-time bolometric temperature slices (60.4-271.4 K) at -89.55 deg S + polar H-parameter & fused Rock Abundance.",
+      "urls": [
+        "https://pds-geosciences.wustl.edu/lro/urn-nasa-pds-lro_diviner_derived1/data_derived_pcp/diurnal/ltim/pols/",
+        "https://pds-geosciences.wustl.edu/lro/urn-nasa-pds-lro_diviner_derived1/data_derived_prp/dlre_prp_south.tab"
+      ]
+    },
+    {
+      "id": "nasa_3d_public_domain_rovers",
+      "title": "NASA Public-Domain 3D Rover CAD Models (Perseverance, Curiosity, VIPER, Ingenuity)",
+      "provider": "NASA-3D-Resources & NASA Ames / Project Chrono VIPER CAD",
+      "license": "Public Domain (NASA Media Usage Guidelines)",
+      "role": "Grounded, physically scaled GLB rover assets for Cycles OptiX cinema rendering and interactive WebGL showcase.",
+      "urls": [
+        "https://github.com/nasa/NASA-3D-Resources"
+      ]
+    },
+    {
+      "id": "local_open_weight_vlm",
+      "title": "Qwen/Qwen4-35B-A3B Open-Weight Multimodal VLM (UD-Q4_K_M + mmproj-F16)",
+      "provider": "Qwen Team (Self-Hosted Local OpenAI-Compatible Inference, $0 External API)",
+      "license": "Upstream Open-Weight License (see THIRD_PARTY_NOTICES.md)",
+      "role": "Local Geo-Critic across Jezero blind evaluation (N=10) and Gale Curiosity cross-mission study (N=20).",
+      "urls": [
+        "https://huggingface.co/Qwen"
+      ]
+    }
+  ],
+  "artifact_checksums_count": 149,
+  "artifact_checksums": {
+    "LICENSE": {
+      "category": "release_doc",
+      "bytes": 5596,
+      "sha256": "cca242ddff40aad0005f907bdf2cba437e1882b9c77f8632c63a7cd279d4e4d1"
+    },
+    "LICENSE-DATA": {
+      "category": "release_doc",
+      "bytes": 20275,
+      "sha256": "8f57eda636db401685d7eff276dcb4570023fc48852bb48195ff4285d897249f"
+    },
+    "COMMERCIAL_LICENSE.md": {
+      "category": "release_doc",
+      "bytes": 4705,
+      "sha256": "37c412a5c5bea947892a01a6ab8f00643a5edcd4b93ac947773d3dcf6d39e69e"
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "category": "release_doc",
+      "bytes": 5536,
+      "sha256": "a9e4c267f74dd04a247aeb1067b38975f3d8d2fdb2d4168141c6ca309c20d76e"
+    },
+    "CITATION.cff": {
+      "category": "release_doc",
+      "bytes": 1766,
+      "sha256": "3e5f42390161143fac6196d2ce65a11be7269736cccd87b77f6e70a7783d28d0"
+    },
+    ".zenodo.json": {
+      "category": "release_doc",
+      "bytes": 2033,
+      "sha256": "864fda9476f8020c77c5c6b9d24786cd28d12e0a60ac4a65f953e05b5f7cb1b3"
+    },
+    "SECURITY.md": {
+      "category": "release_doc",
+      "bytes": 1582,
+      "sha256": "4250dc045be60f826cd02bed5acd2ba218a8a4d2592aeb3e3f2b4fda69abaca9"
+    },
+    ".gitignore": {
+      "category": "release_doc",
+      "bytes": 692,
+      "sha256": "77c720212d2d91005a5f36cd65ab1a8f0b642fcb63cd5c7e556fac5a54a149a6"
+    },
+    "pyproject.toml": {
+      "category": "packaging",
+      "bytes": 2459,
+      "sha256": "e2d5cfa42e0eae87353ed4893d18a89d0892312feedfe5f8a20cdc91108b9b60"
+    },
+    "docs/assets/astrocompile_hero_teaser.gif": {
+      "category": "showcase_media",
+      "bytes": 5539134,
+      "sha256": "3284fb70ebba9152eb8faef5d8b7117a03bac77a8f393d4e27834a783927bd00"
+    },
+    "docs/assets/astrocompile_social_card_1280x640.png": {
+      "category": "showcase_media",
+      "bytes": 897931,
+      "sha256": "78d75e17d58cfa9c1450f689105c13e5043a801cef568586df2d8c0e4d7a0765"
+    },
+    "paper/AstroCompile.pdf": {
+      "category": "manuscript",
+      "bytes": 4185520,
+      "sha256": "020d80d41db6d4e49ca34ceb8ee6f637d7bb2d5fe0cee934a042ac81b77e9f9b"
+    },
+    "environments/astrocompile.yml": {
+      "category": "packaging",
+      "bytes": 1194,
+      "sha256": "a1fc2ad6e668831d4a37a71cddaaf8f201124c4cfba99cbac499fe83c2e36609"
+    },
+    "docs/ARCHITECTURE.md": {
+      "category": "documentation",
+      "bytes": 5723,
+      "sha256": "9cbd4337229997c690831ca6fac77cd81436a03f2e0cf4c503c60c96550fac3b"
+    },
+    "docs/BENCHMARK_PROTOCOL.md": {
+      "category": "documentation",
+      "bytes": 5232,
+      "sha256": "7f74c61c5c53819ff237937cee520e41bc1ada53d6e236adb0db034c08ca6dfd"
+    },
+    "data/bench_manifest.json": {
+      "category": "benchmark_manifest",
+      "bytes": 12602,
+      "sha256": "9ed38de45df52d538606a64b8a12764491495f74511c72e4e9f48252351eea06"
+    },
+    "data/bench_splits/blind_test_gt_sealed/manifest_sha256.json": {
+      "category": "sealed_gt_manifest_anchor",
+      "bytes": 1814,
+      "sha256": "ae02f1be0611e804dbd7bbb66ae2306c2bc45929617611d7dd505619c26dc61f"
+    },
+    "data/bench_splits/train_evolve_gt/train_evolve_segments.parquet": {
+      "category": "jezero_dev_data",
+      "bytes": 42337,
+      "sha256": "4ea9d71880a906c56fe60fa1bbf781da63165509d6aebf77b8659a2a0ddd270a"
+    },
+    "data/bench_splits/train_evolve_gt/navcam_index.json": {
+      "category": "jezero_dev_data",
+      "bytes": 28051,
+      "sha256": "11fb4c80911547f69bfe27a4f9b35379227124e6db5fa80a662d0d24c2a4ed5a"
+    },
+    "data/gale_curiosity/gale_curiosity_manifest.json": {
+      "category": "gale_benchmark_data",
+      "bytes": 10867,
+      "sha256": "5f34c852caccd4dac53dbffc99be495f7086662ce3c703aaa526e30b63914bf9"
+    },
+    "data/gale_curiosity/gt/gale_curiosity_segments.parquet": {
+      "category": "gale_benchmark_data",
+      "bytes": 16383,
+      "sha256": "4c0f7949bf5ad3a02b39c7ec530e535d9908b9c5ca9cb854b7f38f035a923160"
+    },
+    "data/gale_curiosity/gt/navcam_index.json": {
+      "category": "gale_benchmark_data",
+      "bytes": 23446,
+      "sha256": "28c1fe533d65486b205b6fc17ea9b5068739c79fa52c22884c804b45b6074f61"
+    },
+    "data/lunar_shackleton/shackleton_1km_dtm.tif": {
+      "category": "lunar_benchmark_data",
+      "bytes": 891192,
+      "sha256": "f43c76c727f4b391da3dcf94adf2f0b67376c2a75ea7779115f02fce5ceba14e"
+    },
+    "data/lunar_shackleton/shackleton_1km_ortho.tif": {
+      "category": "lunar_benchmark_data",
+      "bytes": 992005,
+      "sha256": "b7a8e029b46783da205afb29913cdcae6bff8a8c429bc6062f67881fbe7a5a88"
+    },
+    "data/lunar_shackleton/shackleton_5km_farfield_dtm.tif": {
+      "category": "lunar_benchmark_data",
+      "bytes": 983808,
+      "sha256": "b687a39eaec588f8d8e9b7e1444723c631f4cc0b441c140f8de3a5351bf9defa"
+    },
+    "data/lunar_shackleton/diviner_ra_1km.tif": {
+      "category": "lunar_diviner_data",
+      "bytes": 1071708,
+      "sha256": "28f33daba0588aae0cb6d725f1fead7ebb26cd927e69bdcc6017c1c4e1ac38a6"
+    },
+    "data/lunar_shackleton/diviner_h_param_1km.tif": {
+      "category": "lunar_diviner_data",
+      "bytes": 1005553,
+      "sha256": "259602b66db0533f0abf460bc65ee9436d93908f5ca9913c6b1a633a605fe92c"
+    },
+    "data/lunar_shackleton/diviner_tmin_1km.tif": {
+      "category": "lunar_diviner_data",
+      "bytes": 642004,
+      "sha256": "00611431b603dc854850cf0a277bae3a5ecbae3f1f57357a2570d6f8f6e1db8b"
+    },
+    "data/lunar_shackleton/diviner_tmax_1km.tif": {
+      "category": "lunar_diviner_data",
+      "bytes": 867596,
+      "sha256": "2a60ff6789ef7fe400e5b3a4e8dadb689de529aa51156e7acfbd09525fadac76"
+    },
+    "data/lunar_shackleton/diviner_tmean_1km.tif": {
+      "category": "lunar_diviner_data",
+      "bytes": 932130,
+      "sha256": "3da9cb196efa99ab3d18634e00b1d28dd9fef93a94a7f84f494eb2e678b36734"
+    },
+    "data/lunar_shackleton/diviner_summary.json": {
+      "category": "lunar_diviner_data",
+      "bytes": 5011,
+      "sha256": "b91e083fdb4daeca791fe906f1616d6a3ae6de462803d7ffe5840cf1e9556b70"
+    },
+    "data/lunar_shackleton/shackleton_1km_meta.json": {
+      "category": "lunar_benchmark_data",
+      "bytes": 4144,
+      "sha256": "41bc519d2c0f70e5064f88dcf6d4e119986f83f9a41017cb6c63fed201343f4b"
+    },
+    "data/assets_3d/assets_manifest.json": {
+      "category": "nasa_3d_assets",
+      "bytes": 5087,
+      "sha256": "88ca1c67cb48a291c85565aede424624aaf4e3b44032a4da3fc4e9941b225dd0"
+    },
+    "data/assets_3d/web/Perseverance.glb": {
+      "category": "nasa_3d_assets",
+      "bytes": 3538392,
+      "sha256": "3839afbe5b124a4560526660794866eaacdee6b4405a4a309ba2024899da0140"
+    },
+    "data/assets_3d/web/Curiosity.glb": {
+      "category": "nasa_3d_assets",
+      "bytes": 2472508,
+      "sha256": "dd16fff880676debe8e00f24ab916d757cba2d9da0ce509f057143802f8a56c8"
+    },
+    "data/assets_3d/web/VIPER.glb": {
+      "category": "nasa_3d_assets",
+      "bytes": 876972,
+      "sha256": "08e71560e3c6a1ce3791814c77527caf93bbc1babbc472f7cd0c4ae6743c9677"
+    },
+    "data/assets_3d/web/Ingenuity.glb": {
+      "category": "nasa_3d_assets",
+      "bytes": 675768,
+      "sha256": "ccac58917b2765470faf89f6c5da6835467737630075bad8c8367946665250d7"
+    },
+    "paper/main.tex": {
+      "category": "manuscript",
+      "bytes": 87608,
+      "sha256": "235fa5a87416224bd53032ae8804ff0cccaeafa9163e3b4b4c210db0bb679cc0"
+    },
+    "paper/supplement.tex": {
+      "category": "manuscript",
+      "bytes": 89422,
+      "sha256": "033f0f999581dc51c247e8cf0f576a24bba279f7f0487e165947f3b4c6b5ffa0"
+    },
+    "paper/generated_metrics.tex": {
+      "category": "manuscript",
+      "bytes": 50784,
+      "sha256": "e2f9024832256f0adee9ce6906df8138fb5ee8f7504ec96b75a83e2e6c23430f"
+    },
+    "paper/references.bib": {
+      "category": "manuscript",
+      "bytes": 26512,
+      "sha256": "92fa832cea8f46c9540d74e908103857c15bf55de805a14bfd2d0b92205b5f06"
+    },
+    "paper/bib_verification_report.json": {
+      "category": "manuscript",
+      "bytes": 27403,
+      "sha256": "77826221b7beef195010f80faa4d63ff5655f59fa034d074368078a675bcd9a1"
+    },
+    "paper/cover_letter.md": {
+      "category": "manuscript",
+      "bytes": 9294,
+      "sha256": "48368105ff8b667ac20435284458796a04d93e1a16aecb109318e73f10312a17"
+    },
+    "paper/main.pdf": {
+      "category": "manuscript",
+      "bytes": 17736258,
+      "sha256": "cb5a29c894e963be0694e042edd661ade8b609138021c4f21a48af898e688351"
+    },
+    "paper/supplement.pdf": {
+      "category": "manuscript",
+      "bytes": 8990265,
+      "sha256": "f187e32cfec45569f3d84d3322a88ef1ffee86080656f291407386d351eeb153"
+    },
+    "paper/figures/fig1_cinema_gallery.png": {
+      "category": "publication_figure",
+      "bytes": 11815025,
+      "sha256": "bcaab25411b10fc7c9b0360e786e39db310de10d7371a243316a77a5d3d3a95d"
+    },
+    "paper/figures/fig2_harness_evolving.png": {
+      "category": "publication_figure",
+      "bytes": 426349,
+      "sha256": "2e10ccac619b58b16412aca9a4ed8429783149f910d6bac5d5088c3f92419015"
+    },
+    "paper/figures/fig3_kinematics_sfs.png": {
+      "category": "publication_figure",
+      "bytes": 910664,
+      "sha256": "5c0a62d378375f824d804424ac2129061bff4bf67ac94a8fcb66aae8020057b4"
+    },
+    "paper/figures/fig4_dual_rover_sph.png": {
+      "category": "publication_figure",
+      "bytes": 458260,
+      "sha256": "1f3087fb374e9097c42593a5a10696ca4df1824fe0cf3cfaefbf7d31f6e10736"
+    },
+    "paper/figures/fig5_lunar_708h_mjx.png": {
+      "category": "publication_figure",
+      "bytes": 759286,
+      "sha256": "5befecaddf9e53cd17766a39869ee353396259c7796cdb9d6eb90a64afef8366"
+    },
+    "paper/figures/figS1_crm_sph.png": {
+      "category": "publication_figure",
+      "bytes": 427544,
+      "sha256": "8952b9b492c48c4521b8d11c351d13fc7c1648a19f4a734b3cebeea9b3ba9803"
+    },
+    "paper/figures/figS2_cinema_triptych.png": {
+      "category": "publication_figure",
+      "bytes": 4572374,
+      "sha256": "24d4f4d04ba1abd3c8e41871bbd067a15db1e3494fc191849e33e429adba1133"
+    },
+    "paper/figures/figS3_gale_20_eval.png": {
+      "category": "publication_figure",
+      "bytes": 489241,
+      "sha256": "c33b3b2da167080aed4ba5118c89e5eb3ece9621dcc6f9fca49abfdd3fd1112f"
+    },
+    "paper/figures/figS4_lunar_708h_maps.png": {
+      "category": "publication_figure",
+      "bytes": 1523028,
+      "sha256": "37d9ddd8304bf6c68950e1ab009f1420a607c5cfdae3e9579556106b1f7ccf8a"
+    },
+    "paper/figures/figS5_lunar_pareto.png": {
+      "category": "publication_figure",
+      "bytes": 1062254,
+      "sha256": "22f5da329bf77461b6429bf8164ebae6fc6a48a7a7a5c0e98f11392013d86432"
+    },
+    "demo_app/showcase_data/manifest.json": {
+      "category": "web_demo",
+      "bytes": 44589,
+      "sha256": "e93451fb87d3fade05880150a2b4ed7ba9439af890c0d8c79bf11d50772644aa"
+    },
+    "data/bench_sites/seg_01/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2052,
+      "sha256": "78e7419fd28a670ca15736d6d4652b96ce7249ecd61045d870c51ac37d62cddb"
+    },
+    "data/gale_curiosity/sites/gale_01/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2045,
+      "sha256": "e9ef036069153391394830f78bc6067e07d59c03c84eacf9fed35a460ef3983f"
+    },
+    "data/bench_sites/seg_02/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2053,
+      "sha256": "ad83c1b554bf74e911fe03c3d321dfe4f2ce7c1d108f61cad46e96e686d88fcc"
+    },
+    "data/gale_curiosity/sites/gale_02/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2038,
+      "sha256": "b90dd45381d4c29fa7ce039238cab3d355cec2537e711d0703514e804578ea3b"
+    },
+    "data/bench_sites/seg_03/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2035,
+      "sha256": "51623240a8b5ae3da43808264cd2bec9ab6b724327ce6f04c5fd4ed6db5f72cb"
+    },
+    "data/gale_curiosity/sites/gale_03/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2045,
+      "sha256": "437b711a4605acb7931e18f1cd2edecd48594b3f7e18e98965711b9f03a4ef81"
+    },
+    "data/bench_sites/seg_04/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2052,
+      "sha256": "4f5b9b3c26b12fe9b0014903cfe9d0e73d0a31bee1936a350a95c4b842d1e694"
+    },
+    "data/gale_curiosity/sites/gale_04/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2046,
+      "sha256": "d9115c66478998dbcfb2302df18f3b8a9189e2d3c4fd3be05c6a2243f48a8b1f"
+    },
+    "data/bench_sites/seg_05/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2047,
+      "sha256": "d7bc1151feaf08f6b7af5058930f05b158fb14b435180ea316563be22101291b"
+    },
+    "data/gale_curiosity/sites/gale_05/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2047,
+      "sha256": "1e7815bd3251f25c75fed52c95e02c264a2aa1c36a1268554dcef0f254fb15cf"
+    },
+    "data/bench_sites/seg_06/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2035,
+      "sha256": "e9ce480e4bbea1bb0d855932aeaac29d0bbbe4dc4d21d5eec825c41559dbd372"
+    },
+    "data/gale_curiosity/sites/gale_06/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2044,
+      "sha256": "1ac90133f8b9ff3454a633e4685536ea40409f2e303a8cbcfa1cadf100aa4fb0"
+    },
+    "data/bench_sites/seg_07/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2034,
+      "sha256": "9dbabc08d24e5892859dd7fa37ddc8fe713a358bf132881b4a3c17c78119f3a2"
+    },
+    "data/gale_curiosity/sites/gale_07/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2049,
+      "sha256": "10596bb1d262665c0dfd8ac9ee108a5483f7fac36ad2f75f50b581a1d08ee75b"
+    },
+    "data/bench_sites/seg_08/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2038,
+      "sha256": "27ce619b8c875f9e23c08e156f9e37e372d0d71ea1923003d74244cf83330783"
+    },
+    "data/gale_curiosity/sites/gale_08/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2048,
+      "sha256": "0411a30ae247f7abd9b3a835942de6c1f2be8008e09ac643c49853419c81ff94"
+    },
+    "data/bench_sites/seg_09/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2034,
+      "sha256": "c5816df19336842075d75c30cb91abf85b3c4d011641aa9dbd99cd0fe5affb89"
+    },
+    "data/gale_curiosity/sites/gale_09/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2044,
+      "sha256": "f102b8fc6a25d92c12ca30f57992ed0ab1ecb0fd3a2dc838bd570834729491ee"
+    },
+    "data/bench_sites/seg_10/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2038,
+      "sha256": "cd5860bd14871571efd7d45edc952926b203b13252c39b159fd0f4560be1c7cd"
+    },
+    "data/gale_curiosity/sites/gale_10/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2055,
+      "sha256": "2aac7f7647dc42f985dec38308019aa89021f231e10ee89495fab976ee656b41"
+    },
+    "data/bench_sites/seg_11/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2020,
+      "sha256": "6ac738ecd3c9e5bdecb04d4c165251a91363fa858928cfe3129b0f13f7f4bc5b"
+    },
+    "data/gale_curiosity/sites/gale_11/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2045,
+      "sha256": "a303ddb78444cd2a60ec5898a7fd26a5c3b7714550a31f1d0cad82cbe37fca63"
+    },
+    "data/bench_sites/seg_12/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2022,
+      "sha256": "4ee83192b24c17a07aa9dece2d0cbeea239772fd72e268110699adf3d712eb68"
+    },
+    "data/gale_curiosity/sites/gale_12/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2056,
+      "sha256": "75700c1de4471fcfefe8837f86b998323948a0ea339a26bbcdc4aa37b4fa7875"
+    },
+    "data/bench_sites/seg_13/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2023,
+      "sha256": "60ef9704a373b54a1207dceb5cc71f8cc47d9813de776a65ebff003d3f2ad6c8"
+    },
+    "data/gale_curiosity/sites/gale_13/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2045,
+      "sha256": "221e726c4a800acaad9510b95de1cacc51d68ab5453e4caab2928e7c56385fde"
+    },
+    "data/bench_sites/seg_14/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2032,
+      "sha256": "6d2f3183dffd4e376040818f6b5623f929a54f1e8f228e29d18da565a02e3f92"
+    },
+    "data/gale_curiosity/sites/gale_14/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2045,
+      "sha256": "84a452bbbe1d3bd6c1cfbc49c912f0a3b89451f44418f866e8fbf4abacc189c2"
+    },
+    "data/bench_sites/seg_15/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2039,
+      "sha256": "c7122932b4dc88d8df88af745b88a95e2cb969b268c0cff02aace68d8a0c1565"
+    },
+    "data/gale_curiosity/sites/gale_15/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2055,
+      "sha256": "2db032411bb7d7a44c788bc79a2dde1ed3c2f362807d6fe7bee1e649b0aadf86"
+    },
+    "data/bench_sites/seg_16/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2038,
+      "sha256": "557855df4ae5bcb39290b0b5acb6794eb979008c535532da4ae78e99b8d641fb"
+    },
+    "data/gale_curiosity/sites/gale_16/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2052,
+      "sha256": "61cf3e153e7c4af99319d317143b3b3c36a3c6e311a0e6c80d1ac9ed7ebd5f41"
+    },
+    "data/bench_sites/seg_17/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2037,
+      "sha256": "21b7569e8d77e57fd2bd38895cb3b1ac3631a9a5609a76230685a7ca1c87c63e"
+    },
+    "data/gale_curiosity/sites/gale_17/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2053,
+      "sha256": "5c447e32a4aaa19690adfd978db6c8d136df6931686aa1cb3f5382e3211eb5c2"
+    },
+    "data/bench_sites/seg_18/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2037,
+      "sha256": "3e6a9fa61940fe686b653fdfbff2c37a91b968196990e514ca9f4a864aee9f3f"
+    },
+    "data/gale_curiosity/sites/gale_18/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2045,
+      "sha256": "8a0660382d58533dde9e6f046e91f5c41678adcb1b4f76179b87024321daf1cb"
+    },
+    "data/bench_sites/seg_19/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2021,
+      "sha256": "7a0f1086794ca2afacad0b1cde7dacdcba1b67ef10294dcd48c5850275ea0055"
+    },
+    "data/gale_curiosity/sites/gale_19/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2045,
+      "sha256": "7a2825113b8ecc11a682c75ba89fe4bfe36512177c496ba4ce73234c99e4c397"
+    },
+    "data/bench_sites/seg_20/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2040,
+      "sha256": "e958a0abddc4968d5f8c7ad006846ae09ef2b71dfdc545724754da3e1b9ddeb8"
+    },
+    "data/gale_curiosity/sites/gale_20/themis_ti.json": {
+      "category": "mars_themis_ti",
+      "bytes": 2055,
+      "sha256": "cdc76e7b10688abc5d0f52359e8dd884b8b1cd896170a7b6e76ed123ea510bf3"
+    },
+    "src/astrocompile/__init__.py": {
+      "category": "source_code",
+      "bytes": 1378,
+      "sha256": "3b68260d5766f4be4e1e840fb679bb8b4ba4e61c3ba53e0ef9aebf5c9f7f0450"
+    },
+    "src/astrocompile/agents/__init__.py": {
+      "category": "source_code",
+      "bytes": 988,
+      "sha256": "90b7fb1e92d66a124941a3634416387d5d3b7ad3e6b036ab144efe147297dd09"
+    },
+    "src/astrocompile/agents/compiler_loop.py": {
+      "category": "source_code",
+      "bytes": 54915,
+      "sha256": "7b8738202bd884e7c0787f911c4aa1c4da7146ff6e0ff27cca4bf6ae6e475833"
+    },
+    "src/astrocompile/agents/harness_evolver.py": {
+      "category": "source_code",
+      "bytes": 22171,
+      "sha256": "a5873371eb4064a2bc348371b7124ce6753bbaaa805858f5aa6f321d1b408418"
+    },
+    "src/astrocompile/agents/vlm_client.py": {
+      "category": "source_code",
+      "bytes": 19049,
+      "sha256": "da6c63ea1aeb020df59858f25a23c13408c5e8261a799cad107a35d8bcb42343"
+    },
+    "src/astrocompile/data/__init__.py": {
+      "category": "source_code",
+      "bytes": 3205,
+      "sha256": "3bde460c1f28202bef667a7bab7f92b53659ff4f3690ac888edbc757f5f74953"
+    },
+    "src/astrocompile/data/crism_sampler.py": {
+      "category": "source_code",
+      "bytes": 15238,
+      "sha256": "e9e9feb9dba0de9df6e1814ef0173023ac7f58340b953680e0910c7b8e41b22c"
+    },
+    "src/astrocompile/data/gale_curiosity.py": {
+      "category": "source_code",
+      "bytes": 47932,
+      "sha256": "52bc0e0078c96d988b8dfd6f9b0e4b19a5505d9dad7b76bf3b52cbe28bf76c27"
+    },
+    "src/astrocompile/data/hirise_crism.py": {
+      "category": "source_code",
+      "bytes": 30234,
+      "sha256": "1bfb9a75adcdf7582a8f091b5130efe1ae5b1d86bd36e1eb2ac288b7977e3dee"
+    },
+    "src/astrocompile/data/lunar_lroc.py": {
+      "category": "source_code",
+      "bytes": 21549,
+      "sha256": "a4f0926bee325e31f1c9368707d9226dafc07c17b01acc0baaf724a67cd987b7"
+    },
+    "src/astrocompile/data/lunar_science.py": {
+      "category": "source_code",
+      "bytes": 34219,
+      "sha256": "a8e4b7fb5280c4f350b75c8180232549c47cb6cccade306f149bc72949c36e65"
+    },
+    "src/astrocompile/data/navcam_pds.py": {
+      "category": "source_code",
+      "bytes": 24971,
+      "sha256": "92f66cdac68e8f74468b4a0b3942d976e3e061f496a290918523681b5cab56b0"
+    },
+    "src/astrocompile/data/pds_places.py": {
+      "category": "source_code",
+      "bytes": 41250,
+      "sha256": "a0d2831ed7647d51dcd83d7190163f63cbfc66555894e12cc5b013d52162ad9b"
+    },
+    "src/astrocompile/data/themis_ti.py": {
+      "category": "source_code",
+      "bytes": 18292,
+      "sha256": "59a0a71b74adcf0914a23570aca5025459cea9579957ae3e159c8eca05ea874c"
+    },
+    "src/astrocompile/paths.py": {
+      "category": "source_code",
+      "bytes": 2069,
+      "sha256": "67bfab85246d9faec542706d0ede0dc7269e38ff5b9454991b9a69b9ed625664"
+    },
+    "src/astrocompile/schemas.py": {
+      "category": "source_code",
+      "bytes": 29564,
+      "sha256": "0dfb420da8e08aea8c83a350f833c954b780f406626b504923f30d831a1bb592"
+    },
+    "src/astrocompile/sdk/__init__.py": {
+      "category": "source_code",
+      "bytes": 1468,
+      "sha256": "915837a0046f9f0992749d6fdabc2157c63a9818885300d707c5b8cce6c7e555"
+    },
+    "src/astrocompile/sdk/shadow_inversion.py": {
+      "category": "source_code",
+      "bytes": 29967,
+      "sha256": "f0110962b50837501437d4b94f52800237eed391b39c50e76b21ed805455c45f"
+    },
+    "src/astrocompile/sdk/terramechanics.py": {
+      "category": "source_code",
+      "bytes": 17468,
+      "sha256": "17cccde7910ceac9c6d0cd09472894d1aac3e57c34b395c365f328fb97fbe746"
+    },
+    "src/astrocompile/sdk/world_builder.py": {
+      "category": "source_code",
+      "bytes": 38864,
+      "sha256": "ccb62974895ec6d1e9809d8ac775fb114b5e9d319932838ae15fb5ffc850a389"
+    },
+    "src/astrocompile/sim/__init__.py": {
+      "category": "source_code",
+      "bytes": 321,
+      "sha256": "ef001394ee53fa1c837f07470f425d321703f1198ecf5b6674636e78f23abb64"
+    },
+    "src/astrocompile/sim/blender_cinema.py": {
+      "category": "source_code",
+      "bytes": 92169,
+      "sha256": "cf029e6dfcba4b7f0928be7b793cdc62ce961d69b32e21770a7c8982af9c669d"
+    },
+    "src/astrocompile/sim/chrono_scm.py": {
+      "category": "source_code",
+      "bytes": 74539,
+      "sha256": "441d089db4576b926c5384a36f97c1ab8e47b0ec7f52af6a90de0f45aed98c91"
+    },
+    "src/astrocompile/sim/hapke_sfs.py": {
+      "category": "source_code",
+      "bytes": 40249,
+      "sha256": "77a7c2cf420bf363b5fca52a1f35ada1fc1b161a1843ee71244eb52a92639685"
+    },
+    "src/astrocompile/sim/lunar_mission_sim.py": {
+      "category": "source_code",
+      "bytes": 33112,
+      "sha256": "7887cef80b804f85329b563aa3ba05074641d1383761baee3bb536a4d5aa0f1c"
+    },
+    "src/astrocompile/sim/mitsuba_hapke.py": {
+      "category": "source_code",
+      "bytes": 100942,
+      "sha256": "7d83c9f1a032a1a9e76b6054b59320b4ef58158b749f6092a02bd12f1e5bfb3c"
+    },
+    "src/astrocompile/sim/mujoco_mjx.py": {
+      "category": "source_code",
+      "bytes": 13691,
+      "sha256": "88487a40df61c01ede7a70c8afedec11ed10e7a635d9e178e60e334059c9da09"
+    },
+    "src/astrocompile/sim/triple_oracle.py": {
+      "category": "source_code",
+      "bytes": 37881,
+      "sha256": "2d4653784c28d50165824098221640c4750cf4f418291d33255486c73658a76d"
+    },
+    "src/astrocompile/skills/__init__.py": {
+      "category": "source_code",
+      "bytes": 1954,
+      "sha256": "50e50d8248e969965f342db9347ad53a6e065bb41087df764d8aa29cc79d0b5c"
+    },
+    "src/astrocompile/skills/base_skills.py": {
+      "category": "source_code",
+      "bytes": 12071,
+      "sha256": "114be255b46cccb1261237a1bb12b15942b89e674ea26b72c0d3018325fbf264"
+    },
+    "src/astrocompile/skills/evolved_mars_skills.py": {
+      "category": "source_code",
+      "bytes": 21838,
+      "sha256": "af81b68631d798499c95d3154b7f7e9d0dd5f8c4402c539b255608c8171661a7"
+    },
+    "src/astrocompile/skills/orbital_physics_inversion.py": {
+      "category": "source_code",
+      "bytes": 45348,
+      "sha256": "ad8448b97c85f3d322419d296432c97784e2a67a5737b3687222d16bb2ed578f"
+    },
+    "scripts/benchmark_mujoco_mjx.py": {
+      "category": "cli_script",
+      "bytes": 3293,
+      "sha256": "caacd050aa641d80f2a546aeab7bf3f15cfd39733cc80a5d56fe4e46eebb1c21"
+    },
+    "scripts/build_chrono_crm.sh": {
+      "category": "cli_script",
+      "bytes": 1751,
+      "sha256": "dd8dea00fdf24510cfb1f2f26c9e21f6a2ef17169096536be4cb63538a2a993d"
+    },
+    "scripts/compile_mars_worlds.py": {
+      "category": "cli_script",
+      "bytes": 16319,
+      "sha256": "f8b900668efa04732bcc69341d733a87a8ecf44456b262072e82c9ee16c994e9"
+    },
+    "scripts/eval_gale_cross_mission.py": {
+      "category": "cli_script",
+      "bytes": 48371,
+      "sha256": "299295296cfb45e33150dae2025acd51955fbfd82ffcb852ab88164c4c34faeb"
+    },
+    "scripts/eval_jezero_blind.py": {
+      "category": "cli_script",
+      "bytes": 29624,
+      "sha256": "425a9185589a4d8f89e54900bcf28572abe8764393d82eac3cee676a47080732"
+    },
+    "scripts/generate_figures.py": {
+      "category": "cli_script",
+      "bytes": 80187,
+      "sha256": "0ef3470f0a40b1b94a09061837b9fda5be03cdbc47e58ce4cf9ef7493eb54114"
+    },
+    "scripts/package_release.py": {
+      "category": "cli_script",
+      "bytes": 17329,
+      "sha256": "0eafad148a19382762e2e58551609a35b0d42d855ebc9b6cd014693e9335ca38"
+    },
+    "scripts/prepare_gale_benchmark.py": {
+      "category": "cli_script",
+      "bytes": 2642,
+      "sha256": "977152e5ef73e3e032acc592efbec91ef78b0d0baf768500097fbbceab522ea1"
+    },
+    "scripts/prepare_jezero_benchmark.py": {
+      "category": "cli_script",
+      "bytes": 26374,
+      "sha256": "b8f3fee2030b11be24bad7de8f30828f4e827d32deceaafc137d2c69882aa9ff"
+    },
+    "scripts/prepare_rover_assets.py": {
+      "category": "cli_script",
+      "bytes": 24703,
+      "sha256": "0a66963bd3a42119feb134354d8dd34aef9d2577760db898209848290589371b"
+    },
+    "scripts/render_cycles_cinema.py": {
+      "category": "cli_script",
+      "bytes": 11954,
+      "sha256": "a69fa80bd4a04a9099685333f630c6e8203a7bbf77add39f2f2a58cddc040ca5"
+    },
+    "scripts/run_hapke_sfs.py": {
+      "category": "cli_script",
+      "bytes": 5584,
+      "sha256": "0694501f04741d9ce358d2ce4757d9eed94b79d505828d7280260d9c0484ede5"
+    },
+    "scripts/run_lunar_708h_sim.py": {
+      "category": "cli_script",
+      "bytes": 3587,
+      "sha256": "7b64ac9a7573f207664ed8fd2f2a853e1e1809601e70cbc308e3873a95a45194"
+    },
+    "scripts/run_lunar_mission_study.py": {
+      "category": "cli_script",
+      "bytes": 34763,
+      "sha256": "f80bdfcf0144b120f03431beff6f6df5706d3aaf1d98ef4791175f4d321699f2"
+    },
+    "scripts/serve_local_vlm.sh": {
+      "category": "cli_script",
+      "bytes": 2084,
+      "sha256": "9dda1d24f9363040fca9e867e58fe2c399c591efae0e956e6899737478c006ba"
+    },
+    "scripts/verify_crm_sph.py": {
+      "category": "cli_script",
+      "bytes": 25459,
+      "sha256": "a3f881f580a274962e8867e347f4efca403a64b48d98d0352dc53e849eaee13a"
+    },
+    "tests/test_agents_and_skills.py": {
+      "category": "unit_test",
+      "bytes": 16625,
+      "sha256": "18424402fff8a67724faffd81cddd6788aa5ef3cf07681d2c31196e6346e4aa8"
+    },
+    "tests/test_orbital_inversion.py": {
+      "category": "unit_test",
+      "bytes": 4576,
+      "sha256": "649b3a9df6ad5acb9dbd618ae32c8252f6acd72f2caa67f2724bbf02b7ad139a"
+    },
+    "tests/test_schemas_and_bounds.py": {
+      "category": "unit_test",
+      "bytes": 10167,
+      "sha256": "a3da615d3031a9d06d87125eb7d877e352c38eaf5c558e9f7b16983b36ff3011"
+    },
+    "tests/test_shadow_inversion.py": {
+      "category": "unit_test",
+      "bytes": 7317,
+      "sha256": "d7bb1d0381f802a080faad7a85d1304d277f5d716d39661daa378433bb358f9d"
+    },
+    "tests/test_tar_and_patches.py": {
+      "category": "unit_test",
+      "bytes": 13186,
+      "sha256": "d265e75e792d8b8f07671de1b96ceb7f4845a7d64e2136e58738abd57435a0bd"
+    }
+  }
+}

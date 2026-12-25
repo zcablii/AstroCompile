@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AstroCompile — Compiling Orbital Planetary Remote Sensing into Photorealistic, Terramechanics-Verified Worlds</title>
+  <meta name="description" content="AstroCompile compiles raw NASA/USGS Mars and Moon orbital remote sensing into photorealistic Cycles OptiX scenes and terramechanics-verified PyChrono/MuJoCo worlds. Explore the live 3D planetary lab, full paper, and open benchmark." />
+  <meta name="author" content="Yuxuan Li, Nanyang Technological University (NTU), Singapore" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="canonical" href="https://zcablii.github.io/AstroCompile/" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AstroCompile" />
+  <meta property="og:title" content="AstroCompile — Orbital Planetary Sensing to Photorealistic, Terramechanics-Verified Worlds" />
+  <meta property="og:description" content="-54.6% blind-test wheel-slip MAE across 40 real NASA Mars drives, +31.3% zero-shot sand-trap F1 at Gale Crater, and 708h Artemis III Shackleton coupled mission planning. Interactive 3D Mars & Moon lab in the browser." />
+  <meta property="og:url" content="https://zcablii.github.io/AstroCompile/" />
+  <meta property="og:image" content="https://zcablii.github.io/AstroCompile/social_card.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="AstroCompile photorealistic Mars Perseverance and Lunar Artemis III VIPER worlds compiled from orbital satellite data" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AstroCompile — Orbital Planetary Sensing to Photorealistic, Terramechanics-Verified Worlds" />
+  <meta name="twitter:description" content="Compile NASA/USGS Mars & Moon orbital data into Cycles OptiX scenes and PyChrono/MuJoCo physics worlds. Live 3D planetary lab + open benchmark." />
+  <meta name="twitter:image" content="https://zcablii.github.io/AstroCompile/social_card.png" />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js",
+        "three/addons/": "./vendor/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- PERSISTENT TOP NAVIGATION -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-left">
+      <a class="brand-link" href="#overview" id="brandHomeLink">
+        <img src="./favicon.svg" class="brand-icon" alt="AstroCompile emblem" width="26" height="26" />
+        <span class="brand-name">AstroCompile</span>
+        <span class="brand-pill">Planetary World Compiler</span>
+      </a>
+    </div>
+
+    <nav class="view-switcher" aria-label="Primary View">
+      <button class="view-btn active" data-view="overview" id="navOverviewBtn">Overview</button>
+      <button class="view-btn lab-trigger" data-view="lab" id="navLabBtn">
+        <span class="live-dot" aria-hidden="true"></span>Interactive 3D Lab
+      </button>
+    </nav>
+
+    <div class="nav-links">
+      <a class="nav-link" href="./AstroCompile.pdf" target="_blank" rel="noopener">Paper PDF</a>
+      <a class="nav-link" href="https://github.com/zcablii/AstroCompile" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-link" href="https://huggingface.co/datasets/GreatBird/AstroCompile-Bench" target="_blank" rel="noopener">HF Dataset</a>
+      <a class="nav-link accent-outline" href="#licenseSection" id="navLicenseLink">License</a>
+    </div>
+  </header>
+
+  <!-- ====================================================================== -->
+  <!-- VIEW 1: RESEARCH PRODUCT LANDING PAGE                                  -->
+  <!-- ====================================================================== -->
+  <div id="overviewView" class="overview-view">
+    <div class="page-shell">
+      <!-- HERO SECTION -->
+      <section class="hero-section" id="heroSection">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-eyebrow">
+              <span class="eyebrow-dot"></span>
+              Nanyang Technological University (NTU), Singapore
+            </div>
+            <h1 class="hero-title">AstroCompile</h1>
+            <p class="hero-lead">
+              Compiling Orbital Planetary Remote Sensing into Photorealistic, Terramechanics-Verified Mars &amp; Moon Worlds
+            </p>
+            <p class="hero-desc">
+              From raw NASA/USGS orbital imagery and elevation models to 0.25&nbsp;m differentiable Hapke micro-relief, Cycles OptiX photorealism, frozen orbital terramechanics skills, GPU SPH verification, and 256-environment MuJoCo MJX simulation — validated on 40 real NASA Mars rover drives and a 708-hour Artemis&nbsp;III South Pole mission study.
+            </p>
+
+            <div class="author-row">
+              <strong>Yuxuan Li</strong>
+              <span class="sep">&middot;</span>
+              <span>Nanyang Technological University (NTU), Singapore</span>
+              <span class="sep">&middot;</span>
+              <a href="mailto:yuxuan.li.17@alumni.ucl.ac.uk">yuxuan.li.17@alumni.ucl.ac.uk</a>
+            </div>
+
+            <div class="cta-row">
+              <button class="btn btn-primary" id="heroLaunchLabBtn" data-launch-lab="seg_03">
+                <span aria-hidden="true">&#9654;</span> Launch Interactive 3D Lab
+              </button>
+              <a class="btn btn-cyan" href="./AstroCompile.pdf" target="_blank" rel="noopener">
+                Read Full Paper PDF (&lt;5 MB)
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/zcablii/AstroCompile" target="_blank" rel="noopener">
+                GitHub Code
+              </a>
+              <a class="btn btn-ghost" href="https://huggingface.co/datasets/GreatBird/AstroCompile-Bench" target="_blank" rel="noopener">
+                HF Dataset
+              </a>
+              <button class="btn btn-ghost" id="heroCopyBibBtn" type="button">
+                Copy BibTeX
+              </button>
+              <a class="btn btn-amber" href="#licenseSection" id="heroLicenseBtn">
+                Commercial License
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <div class="cinema-frame">
+              <div class="cinema-top-bar">
+                <div class="cinema-toggle-group" role="tablist" aria-label="Hero Flythrough Scene">
+                  <button class="cinema-pill active" data-hero-video="mars" id="heroVidMarsBtn">
+                    Mars &middot; Jezero Delta
+                  </button>
+                  <button class="cinema-pill" data-hero-video="moon" id="heroVidMoonBtn">
+                    Moon &middot; Shackleton 708h
+                  </button>
+                </div>
+                <span class="cinema-spec-tag" id="heroVideoSpec">Cycles OptiX 1080p &middot; 0.25m SfS</span>
+              </div>
+
+              <div class="cinema-video-box">
+                <video
+                  id="heroVideo"
+                  class="hero-video"
+                  src="./showcase_data/media/mars_jezero_cinema_flythrough.mp4"
+                  poster="./showcase_data/assets/seg_03/cycles_hero.png"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+
+              <div class="cinema-bottom-bar">
+                <span id="heroVideoCaption">
+                  Jezero Steep Delta (Sol 698) &mdash; 1.5&nbsp;km CTX horizon + 0.25&nbsp;m Hapke SfS + Perseverance
+                </span>
+                <button class="cinema-jump-btn" id="heroJumpSceneBtn" data-launch-lab="seg_03">
+                  Explore in 3D &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 HEADLINE VERIFIED METRICS -->
+        <div class="metric-strip" aria-label="Verified Benchmark Highlights">
+          <article class="metric-card accent-green">
+            <div class="metric-value">-54.6%</div>
+            <div class="metric-label">Sealed Blind Slip MAE</div>
+            <div class="metric-sub">12.43% vs. 27.41% &middot; p=0.0002 &middot; 9/10 wins</div>
+          </article>
+          <article class="metric-card accent-mars">
+            <div class="metric-value">40 Drives</div>
+            <div class="metric-label">Real NASA Mars Telemetry</div>
+            <div class="metric-sub">20 Jezero Perseverance + 20 Gale Curiosity</div>
+          </article>
+          <article class="metric-card accent-amber">
+            <div class="metric-value">+31.3%</div>
+            <div class="metric-label">Gale Sand-Trap F1 Transfer</div>
+            <div class="metric-sub">3,700&nbsp;km zero-shot &middot; -63.1% Orbital L1</div>
+          </article>
+          <article class="metric-card accent-violet">
+            <div class="metric-value">708 h</div>
+            <div class="metric-label">Artemis III Shackleton</div>
+            <div class="metric-sub">221.25M OptiX rays &middot; 6.90&nbsp;K Diviner MAE</div>
+          </article>
+          <article class="metric-card accent-cyan">
+            <div class="metric-value">7,677/s</div>
+            <div class="metric-label">MuJoCo MJX Parallel RL</div>
+            <div class="metric-sub">256 envs &middot; 76.8&times; real-time &middot; 0 NaNs</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-value">$0 API</div>
+            <div class="metric-label">Offline Local Qwen4-35B</div>
+            <div class="metric-sub">Distilled frozen Python physics skills</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE NASA VS CYCLES PHOTOREALISM SWIPE -->
+      <section class="section-block" id="photorealismSection">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">PHOTOREALISTIC GROUND-TRUTH ALIGNMENT</span>
+            <h2>Real NASA Observation vs. AstroCompile Cycles OptiX</h2>
+            <p class="section-sub">
+              Drag the divider to compare matched-viewpoint NASA rover photography and LROC NAC reference imagery against orbital-compiled AstroCompile Cycles OptiX path-traced scenes.
+            </p>
+          </div>
+          <div class="landing-swipe-tabs" id="landingSwipeTabs">
+            <button class="pill-tab active" data-swipe-preset="seg_03">Jezero Delta (Sol 698)</button>
+            <button class="pill-tab" data-swipe-preset="seg_02">South S&eacute;&iacute;tah TARs (Sol 202)</button>
+            <button class="pill-tab" data-swipe-preset="gale_curiosity">Gale Curiosity (Dingo Gap)</button>
+            <button class="pill-tab" data-swipe-preset="lunar_shackleton">Artemis III Shackleton</button>
+          </div>
+        </div>
+
+        <div class="landing-swipe-card">
+          <div class="landing-swipe-wrap" id="landingSwipeWrap">
+            <img
+              id="landingSwipeSim"
+              class="swipe-img"
+              src="./showcase_data/assets/seg_03/cycles_navcam.png"
+              alt="AstroCompile Cycles OptiX render"
+            />
+            <img
+              id="landingSwipeReal"
+              class="swipe-img swipe-left-clip"
+              src="./showcase_data/assets/seg_03/real_navcam.png"
+              alt="Real NASA Perseverance Navcam observation"
+            />
+            <div class="swipe-handle" id="landingSwipeHandle"><div class="swipe-knob">&harr;</div></div>
+            <span class="img-label left" id="landingSwipeLeftLabel">Real NASA Perseverance Navcam (Sol 698)</span>
+            <span class="img-label right" id="landingSwipeRightLabel">AstroCompile Cycles OptiX Render (0.25m SfS)</span>
+          </div>
+          <div class="landing-swipe-controls">
+            <input type="range" id="landingSwipeSlider" min="0" max="100" value="50" class="swipe-range" aria-label="NASA vs AstroCompile comparison divider" />
+            <div class="landing-swipe-meta">
+              <span id="landingSwipeCaption">
+                Matched CAHVORE stereo camera geometry on Jezero Steep Delta (+21.7&deg; slope; Pitch r=0.863, Roll r=0.945 vs. NASA PDS4 IMU).
+              </span>
+              <button class="btn btn-sm btn-cyan" id="landingOpenSiteInLabBtn" data-launch-lab="seg_03">
+                Open Site in 3D Lab &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-PILLAR ARCHITECTURE -->
+      <section class="section-block" id="architectureSection">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">PHYSICS-FIRST COMPILER PIPELINE</span>
+            <h2>Four Coupled Pillars from Satellite Pixels to Executable Worlds</h2>
+            <p class="section-sub">
+              Every compiled planetary scene binds sub-meter photometric reconstruction, physically based rendering, orbital terramechanics inversion, and multi-fidelity dynamics in one auditable <code>WorldSpec</code> artifact.
+            </p>
+          </div>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="pillar-card">
+            <div class="pillar-num">01</div>
+            <h3>0.25&nbsp;m Differentiable Hapke SfS</h3>
+            <p>
+              Inverts raw HiRISE &amp; LROC NAC radiometry under a physical Hapke reflectance model to recover sub-DTM boulder topography, sand ripples, PBR normal, roughness, albedo, and ambient-occlusion maps &mdash; cutting orbital reflectance L1 by <strong>63.1%</strong> across 20 Gale sites.
+            </p>
+            <div class="pillar-tags">
+              <span>Hapke Radiometry</span><span>31-Site Ledger</span><span>PBR Maps</span>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-num">02</div>
+            <h3>Cycles OptiX Cinema &amp; Mitsuba 3</h3>
+            <p>
+              Stitches 1.5&ndash;5&nbsp;km CTX/LOLA far-field horizons with 0.25&nbsp;m core micro-relief, Voronoi-cleaved angular boulders, and calibrated <code>CAHVORE</code> rover cameras &mdash; plus <strong>221.25M-ray</strong> 708&nbsp;h polar illumination validated to <strong>6.90&nbsp;K</strong> against NASA PDS LRO Diviner.
+            </p>
+            <div class="pillar-tags">
+              <span>Blender 4.2 OptiX</span><span>Mitsuba 3</span><span>CAHVORE</span>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-num">03</div>
+            <h3>Orbital Terramechanics &amp; Harness Evolving</h3>
+            <p>
+              Combines 100&nbsp;m THEMIS Thermal Inertia, 2D FFT Transverse Aeolian Ridge (TAR) ripple detectors, and offline local <code>Qwen4-35B-A3B</code> closed-loop distillation into frozen, deterministic Bekker-Wong / Janosi-Hanamoto skills at <strong>$0</strong> external API cost.
+            </p>
+            <div class="pillar-tags">
+              <span>THEMIS TI</span><span>TAR FFT</span><span>Local Qwen4-35B</span>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-num">04</div>
+            <h3>Dual-Fidelity SCM/SPH &amp; MuJoCo MJX</h3>
+            <p>
+              Verifies fast <code>PyChrono SCM</code> (<strong>125.9&times;</strong> speedup) against GPU continuum <code>Chrono::CRM</code> SPH (regolith slip <strong>r=0.997</strong>, sinkage <strong>r=0.999</strong>, 0 NaNs) and exports directly to 256-env GPU <code>MuJoCo MJX</code> at <strong>7,677</strong> env-steps/s.
+            </p>
+            <div class="pillar-tags">
+              <span>PyChrono SCM</span><span>Chrono::CRM SPH</span><span>MuJoCo MJX</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- DUAL-ROVER MARS & ARTEMIS III LUNAR BENCHMARKS -->
+      <section class="section-block" id="benchmarksSection">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">VERIFIED QUANTITATIVE EVALUATION</span>
+            <h2>Dual-Rover Mars &amp; Artemis&nbsp;III Lunar Benchmarks</h2>
+            <p class="section-sub">
+              Cryptographically sealed Jezero blind unseal, zero-peeking 3,700&nbsp;km cross-mission transfer to Gale Crater, and 708-hour Artemis&nbsp;III coupled mission planning &mdash; all metrics locked directly to our public benchmark manifest.
+            </p>
+          </div>
+        </div>
+
+        <div class="bench-grid">
+          <!-- TABLE 1: JEZERO SEALED BLIND TEST -->
+          <article class="bench-card">
+            <div class="bench-head">
+              <div>
+                <h3>Jezero Crater Sealed Blind Test (NASA Perseverance)</h3>
+                <p>N=10 unseen drives (segments 11&ndash;20), immutable SHA-256 frozen skills, 0 NaNs</p>
+              </div>
+              <span class="bench-pill green">-54.6% MAE &middot; p=0.0002</span>
+            </div>
+            <div class="table-scroll">
+              <table class="sci-table">
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th class="num">Slip MAE &darr;</th>
+                    <th class="num">Median MAE &darr;</th>
+                    <th class="num">Roll r &uarr;</th>
+                    <th class="num">Blind Wins</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Bare DTM</td>
+                    <td class="num">25.54%</td>
+                    <td class="num">21.46%</td>
+                    <td class="num">0.727</td>
+                    <td class="num">1 / 10</td>
+                  </tr>
+                  <tr>
+                    <td>Static Shadow-CV</td>
+                    <td class="num">26.70%</td>
+                    <td class="num">21.46%</td>
+                    <td class="num">0.646</td>
+                    <td class="num">1 / 10</td>
+                  </tr>
+                  <tr>
+                    <td>Base Local VLM (Qwen4-35B)</td>
+                    <td class="num">27.41%</td>
+                    <td class="num">21.46%</td>
+                    <td class="num">0.728</td>
+                    <td class="num">1 / 10</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td><strong>AstroCompile (Evolved Skills)</strong></td>
+                    <td class="num"><strong>12.43%</strong></td>
+                    <td class="num"><strong>9.46%</strong></td>
+                    <td class="num">0.618</td>
+                    <td class="num"><strong>9 / 10</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="bench-note">
+              Paired bootstrap p=0.0002 (Wilcoxon p=0.0098) vs. Base Local VLM; p=0.0046 vs. Bare DTM. Skills frozen on segments 1&ndash;10 before one-shot blind unseal.
+            </p>
+          </article>
+
+          <!-- TABLE 2: GALE CRATER 3,700 KM ZERO-SHOT TRANSFER -->
+          <article class="bench-card">
+            <div class="bench-head">
+              <div>
+                <h3>Gale Crater 3,700&nbsp;km Zero-Shot Transfer (MSL Curiosity)</h3>
+                <p>N=20 disjoint drives, 200 ChCuriosity SCM runs, zero Gale tuning (9 sand-trap hazards &ge;20%)</p>
+              </div>
+              <span class="bench-pill amber">+31.3% Trap F1 &middot; -63.1% L1</span>
+            </div>
+            <div class="table-scroll">
+              <table class="sci-table">
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th class="num">Slip MAE &darr;</th>
+                    <th class="num">Trap F1 &uarr;</th>
+                    <th class="num">Recall &uarr;</th>
+                    <th class="num">Roll r &uarr;</th>
+                    <th class="num">Orbital L1 &darr;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Bare DTM</td>
+                    <td class="num">17.17%</td>
+                    <td class="num">0.737</td>
+                    <td class="num">77.8%</td>
+                    <td class="num">0.629</td>
+                    <td class="num">0.1584</td>
+                  </tr>
+                  <tr>
+                    <td>Static Shadow-CV</td>
+                    <td class="num">20.00%</td>
+                    <td class="num">0.762</td>
+                    <td class="num">88.9%</td>
+                    <td class="num">0.599</td>
+                    <td class="num">0.1584</td>
+                  </tr>
+                  <tr>
+                    <td>Best-Constant-Soil Oracle*</td>
+                    <td class="num">10.31%</td>
+                    <td class="num">0.571</td>
+                    <td class="num">44.4%</td>
+                    <td class="num">0.656</td>
+                    <td class="num">0.1584</td>
+                  </tr>
+                  <tr>
+                    <td>AstroCompile (w/o TI &amp; SfS)</td>
+                    <td class="num">11.11%</td>
+                    <td class="num">0.533</td>
+                    <td class="num">44.4%</td>
+                    <td class="num">0.627</td>
+                    <td class="num">0.1584</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td><strong>AstroCompile (Full)</strong></td>
+                    <td class="num"><strong>11.61%</strong></td>
+                    <td class="num"><strong>0.700</strong></td>
+                    <td class="num"><strong>77.8%</strong></td>
+                    <td class="num"><strong>0.671</strong></td>
+                    <td class="num"><strong>0.0585</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="bench-note">
+              <strong>Honest statistical disclosure:</strong> AstroCompile (Full) reduces Slip MAE by 42.0% vs. Static CV (p=0.0064) and 32.4% vs. Bare DTM (p=0.0458), while maintaining zero-peeking statistical parity on mean Slip MAE against w/o TI &amp; SfS (p=0.887) and hindsight Best-Constant-Soil* (p=0.568) &mdash; crucially lifting sand-trap F1 by +31.3% (0.533 &rarr; 0.700, recall 4/9 &rarr; 7/9), achieving #1 Roll r (+0.671), and cutting Orbital L1 by 63.1% (20/20 wins, p&lt;10<sup>&minus;4</sup>).
+            </p>
+          </article>
+        </div>
+
+        <!-- TABLE 3: ARTEMIS III SHACKLETON 708H + DUAL-FIDELITY STRIP -->
+        <article class="bench-card bench-wide">
+          <div class="bench-head">
+            <div>
+              <h3>Artemis&nbsp;III 1&nbsp;km &times; 1&nbsp;km Shackleton Ridge &mdash; 708-Hour Coupled Mission Planning (VIPER)</h3>
+              <p>221.25M OptiX rays &middot; 16-slice NASA PDS LRO Diviner calibration (T<sub>min</sub> MAE 6.90&nbsp;K) &middot; VIPER 354.4&nbsp;h battery survival envelope</p>
+            </div>
+            <span class="bench-pill violet">Sole Survivable Route &middot; 353.2 h &le; 354.4 h</span>
+          </div>
+          <div class="table-scroll">
+            <table class="sci-table">
+              <thead>
+                <tr>
+                  <th>Routing Strategy</th>
+                  <th class="num">3D Length</th>
+                  <th class="num">Mean Illum. &uarr;</th>
+                  <th class="num">Max Eclipse &darr;</th>
+                  <th class="num">Min Battery SoC &uarr;</th>
+                  <th class="num">Pred. p95 Slip &darr;</th>
+                  <th class="num">VIPER Survives?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Geometric Shortest</td>
+                  <td class="num">381.8 m</td>
+                  <td class="num">51.37%</td>
+                  <td class="num">373.7 h</td>
+                  <td class="num">0.35%</td>
+                  <td class="num">29.40%</td>
+                  <td class="num"><span class="status-fail">Fails</span></td>
+                </tr>
+                <tr>
+                  <td>Solar-Only</td>
+                  <td class="num">401.9 m</td>
+                  <td class="num">53.95%</td>
+                  <td class="num">356.6 h</td>
+                  <td class="num">4.90%</td>
+                  <td class="num">23.39%</td>
+                  <td class="num"><span class="status-fail">Fails</span></td>
+                </tr>
+                <tr>
+                  <td>Terrain-Only</td>
+                  <td class="num">422.6 m</td>
+                  <td class="num">53.91%</td>
+                  <td class="num">357.5 h</td>
+                  <td class="num">4.67%</td>
+                  <td class="num">19.89%</td>
+                  <td class="num"><span class="status-fail">Fails</span></td>
+                </tr>
+                <tr class="row-highlight">
+                  <td><strong>AstroCompile (Coupled)</strong></td>
+                  <td class="num"><strong>412.0 m</strong></td>
+                  <td class="num"><strong>54.03%</strong></td>
+                  <td class="num"><strong>353.2 h</strong></td>
+                  <td class="num"><strong>5.81%</strong></td>
+                  <td class="num"><strong>19.95%</strong></td>
+                  <td class="num"><span class="status-pass">Survives</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="verification-mini-strip">
+            <div><span>Dual-Fidelity GPU SPH (Chrono::CRM):</span> <strong>Regolith slip r=0.997, sinkage r=0.999, 125.9&times; SCM speedup, 0 NaNs</strong></div>
+            <div><span>RL Export (MuJoCo MJX):</span> <strong>256 parallel envs, 7,677 env-steps/s (76.8&times; RT), 0 NaNs</strong></div>
+          </div>
+          <p class="bench-note">
+            <strong>Scope transparency:</strong> The Lunar Shackleton traverse is a pre-mission physics-coupled planning simulation (<code>is_ground_telemetry: false</code>; no crewed or robotic ground telemetry yet exists at Shackleton Ridge), anchored to real 5&nbsp;m LROC NAC topography, 16-slice NASA PDS LRO Diviner thermal observations (T<sub>min</sub> MAE 6.90&nbsp;K), and 1/6&nbsp;g VIPER Bekker-Wong terramechanics.
+          </p>
+        </article>
+      </section>
+
+      <!-- INTERACTIVE 3D LAB LAUNCH BANNER -->
+      <section class="lab-banner">
+        <div class="lab-banner-copy">
+          <span class="section-kicker">ZERO-BACKEND BROWSER ENGINE</span>
+          <h2>Run Real-Time Terramechanics &amp; 3D Planetary Inspection</h2>
+          <p>
+            Orbit stitched full-horizon Mars &amp; Moon terrain with official NASA 3D rover models (Perseverance, Curiosity, VIPER, Ingenuity), scrub the 708-hour lunar synodic sun, click fractured 3D boulders, and perturb gravity, soil stiffness, friction, and slope live via our client-side Bekker-Wong / Janosi-Hanamoto engine.
+          </p>
+        </div>
+        <div class="lab-banner-actions">
+          <button class="btn btn-primary" data-launch-lab="seg_03">Mars &middot; Jezero Perseverance</button>
+          <button class="btn btn-amber" data-launch-lab="gale_curiosity">Mars &middot; Gale Curiosity</button>
+          <button class="btn btn-violet" data-launch-lab="lunar_shackleton">Moon &middot; Shackleton 708h</button>
+        </div>
+      </section>
+
+      <!-- CITATION & LICENSING -->
+      <section class="bottom-two-col">
+        <!-- BIBTEX CARD -->
+        <article class="info-card" id="bibtexSection">
+          <div class="info-card-head">
+            <div>
+              <span class="section-kicker">ACADEMIC CITATION</span>
+              <h3>Cite AstroCompile</h3>
+            </div>
+            <button class="btn btn-sm btn-cyan" id="copyBibBtn" type="button">Copy BibTeX</button>
+          </div>
+          <pre class="bibtex-pre" id="bibtexCode">@article{li2026astrocompile,
+  title       = {AstroCompile: Compiling Orbital Planetary Remote Sensing into Photorealistic, Terramechanics-Verified Worlds},
+  author      = {Li, Yuxuan},
+  year        = {2026},
+  institution = {Nanyang Technological University, Singapore},
+  url         = {https://github.com/zcablii/AstroCompile}
+}</pre>
+          <div class="resource-link-row">
+            <a href="./AstroCompile.pdf" target="_blank" rel="noopener">Full Paper PDF (&lt;5 MB)</a>
+            <a href="https://github.com/zcablii/AstroCompile" target="_blank" rel="noopener">GitHub Repository</a>
+            <a href="https://huggingface.co/spaces/GreatBird/AstroCompile" target="_blank" rel="noopener">Hugging Face Space</a>
+            <a href="https://huggingface.co/datasets/GreatBird/AstroCompile-Bench" target="_blank" rel="noopener">HF Benchmark Dataset</a>
+          </div>
+        </article>
+
+        <!-- OPEN-RESEARCH & COMMERCIAL LICENSING CARD -->
+        <article class="info-card license-card" id="licenseSection">
+          <div class="info-card-head">
+            <div>
+              <span class="section-kicker">DUAL LICENSING</span>
+              <h3>Open-Research &amp; Commercial Licensing</h3>
+            </div>
+          </div>
+
+          <div class="license-badges">
+            <span class="lic-badge green">Code: PolyForm Noncommercial 1.0.0</span>
+            <span class="lic-badge cyan">Data &amp; Renders: CC BY-NC-SA 4.0</span>
+            <span class="lic-badge slate">NASA / JPL / USGS Assets: Public Domain</span>
+          </div>
+
+          <ul class="license-list">
+            <li>
+              <strong>Free for Academic &amp; Noncommercial Use:</strong> Academic research, university coursework, benchmark reproduction, and personal noncommercial exploration are 100% free under PolyForm-NC 1.0.0 (source code) and CC BY-NC-SA 4.0 (compiled benchmarks, skills, and renders).
+            </li>
+            <li>
+              <strong>Commercial &amp; Enterprise License Required:</strong> Any commercial or enterprise use &mdash; including internal commercial R&amp;D, SaaS/cloud hosting, commercial aerospace/robotics/defense simulation, or training commercial models &mdash; requires a commercial license from the author.
+            </li>
+          </ul>
+
+          <div class="license-cta-row">
+            <a
+              class="btn btn-amber"
+              href="mailto:yuxuan.li.17@alumni.ucl.ac.uk?subject=AstroCompile%20Commercial%20License%20Inquiry"
+            >
+              Request Commercial License
+            </a>
+            <span class="license-email">
+              Contact: <a href="mailto:yuxuan.li.17@alumni.ucl.ac.uk">yuxuan.li.17@alumni.ucl.ac.uk</a>
+            </span>
+          </div>
+        </article>
+      </section>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- VIEW 2: FULL 3-SCREEN INTERACTIVE 3D PLANETARY WORLD LAB               -->
+  <!-- ====================================================================== -->
+  <div id="labView" class="lab-view" hidden>
+    <div class="lab-subbar">
+      <div class="lab-subbar-left">
+        <button class="mini-btn" id="btnBackOverview">&larr; Overview</button>
+        <span class="lab-subbar-title">0.25m Differentiable Hapke SfS &middot; THEMIS TI &amp; LRO Diviner &middot; PyChrono SCM/CRM &middot; Cycles OptiX</span>
+      </div>
+      <div class="kpi-ribbon" id="kpiRibbon">
+        <div class="kpi-pill"><span class="kpi-label" id="kpiSlipLabel">Slip MAE</span><strong id="kpiSlip">--</strong></div>
+        <div class="kpi-pill"><span class="kpi-label" id="kpiIouLabel">Shadow IoU</span><strong id="kpiIou">--</strong></div>
+        <div class="kpi-pill"><span class="kpi-label" id="kpiNavcamLabel">Navcam RMSE</span><strong id="kpiNavcam">--</strong></div>
+        <div class="kpi-pill accent" id="kpiArmPill"><span class="kpi-label">Active Engine</span><strong id="kpiActiveArm">AstroCompile (Local 35B)</strong></div>
+      </div>
+    </div>
+
+    <nav class="site-bar" id="siteBar" aria-label="Planetary Site Switcher"></nav>
+
+    <main class="three-screen-grid">
+      <!-- LEFT SCREEN: REAL NASA OBSERVATIONS, CYCLES OPTIX SWIPE & CINEMA VIDEO THEATER -->
+      <section class="panel" id="leftPanel">
+        <div class="panel-header">
+          <div>
+            <h2>1. Real NASA Data &amp; Cycles Photorealism</h2>
+            <p id="siteSubtitle" class="panel-sub">Loading planetary telemetry...</p>
+          </div>
+          <div class="tab-group">
+            <button class="tab-btn active" data-left-tab="navcam">Cycles Swipe</button>
+            <button class="tab-btn" data-left-tab="video">Cinema Video</button>
+            <button class="tab-btn" data-left-tab="orbital">Orbital &amp; SfS</button>
+          </div>
+        </div>
+
+        <div id="leftTabNavcam" class="tab-content active">
+          <div class="swipe-wrap" id="navcamSwipe">
+            <img id="imgSimNavcam" class="swipe-img" alt="AstroCompile Cycles Render" />
+            <img id="imgRealNavcam" class="swipe-img swipe-left-clip" alt="Real NASA Observation" />
+            <div class="swipe-handle" id="swipeHandle"><div class="swipe-knob">&harr;</div></div>
+            <span class="img-label left" id="swipeLabelLeft">Real NASA Observation</span>
+            <span class="img-label right" id="swipeLabelRight">AstroCompile Cycles Render</span>
+          </div>
+          <input type="range" id="swipeSlider" min="0" max="100" value="50" class="swipe-range" aria-label="Lab NASA vs Cycles divider" />
+        </div>
+
+        <div id="leftTabVideo" class="tab-content">
+          <div class="video-theater" id="videoTheater">
+            <div class="video-bar">
+              <span class="video-title" id="videoTitle">Blender 4.2 Cycles OptiX Flythrough (1080p 30fps)</span>
+              <select id="videoSelect" class="mini-select" hidden></select>
+            </div>
+            <video id="cinemaVideo" class="cinema-video" controls loop muted playsinline preload="none" hidden></video>
+            <div id="videoPlaceholder" class="video-placeholder">
+              <img id="videoFallbackStill" class="video-still" alt="Cycles Preview" />
+              <div class="video-placeholder-caption" id="videoPlaceholderText">
+                Blender 4.2 Cycles OptiX 1080p flythrough rendering preview.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="leftTabOrbital" class="tab-content">
+          <div class="dual-img-row">
+            <figure class="img-card">
+              <img id="imgHiriseOrtho" alt="Real HiRISE / LROC Ortho" />
+              <figcaption id="capHirise">Real Orbital Ortho</figcaption>
+            </figure>
+            <figure class="img-card">
+              <img id="imgOrbitalDiff" alt="0.25m SfS / Dark-Mode Shadow Residual" />
+              <figcaption id="capOrbitalDiff">Dark-Mode Shadow Diff (Green=TP, Cyan=FP, Red=FN)</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title-row">
+            <h3 id="telemetryChartTitle">Real NASA PDS4 VO Slip vs. AstroCompile</h3>
+            <div class="legend-inline">
+              <span id="lgNasaItem"><span class="lg-dot" style="background:#38bdf8"></span>NASA Real</span>
+              <span><span class="lg-dot" style="background:#ff6b3d"></span>Compiled SCM</span>
+              <span><span class="lg-dot" style="background:#fbbf24"></span>Counterfactual</span>
+            </div>
+          </div>
+          <canvas id="telemetryCanvas" width="560" height="190"></canvas>
+        </div>
+      </section>
+
+      <!-- CENTER SCREEN: IMMERSIVE FULL-HORIZON 3D PLANETARY VIEWPORT -->
+      <section class="panel panel-center" id="centerPanel">
+        <div class="panel-header">
+          <div>
+            <h2>2. Full-Horizon 3D Planetary World</h2>
+            <p class="panel-sub" id="worldStatsLine">Stitched 1.5&ndash;5km Horizon + PBR Micro-Relief + NASA 3D Rover + Fractured Rocks</p>
+          </div>
+          <div class="toggle-row">
+            <select id="overlayMode" class="mini-select" title="Terrain Scientific Overlay">
+              <option value="photo" selected>Photo PBR</option>
+              <option value="soil">Soil / THEMIS TI</option>
+              <option value="hazard">TAR / Rock Hazard</option>
+              <option value="psr" id="optPsr" hidden>708h Lunar PSR</option>
+            </select>
+            <label class="chip-toggle"><input type="checkbox" id="chkBoulders" checked />Fractured Rocks</label>
+            <label class="chip-toggle"><input type="checkbox" id="chkTracks" checked />Tracks</label>
+          </div>
+        </div>
+
+        <div class="cam-preset-bar">
+          <span class="cam-lbl">Camera:</span>
+          <button class="cam-btn active" data-cam="orbital">Orbital Recon</button>
+          <button class="cam-btn" data-cam="chase">Rover Chase</button>
+          <button class="cam-btn" data-cam="mastcam">Mastcam Eye</button>
+          <button class="cam-btn" data-cam="free">Free Orbit</button>
+          <span class="cam-rover-tag" id="roverModelBadge">Perseverance Rover</span>
+        </div>
+
+        <div class="viewport-wrap" id="viewportWrap">
+          <canvas id="worldCanvas"></canvas>
+          <div class="hud-overlay top-left" id="roverHud">
+            <div><strong>Rover Telemetry</strong> <span id="hudBodyBadge" class="mini-badge">MARS 3.72 m/s&sup2;</span></div>
+            <div class="hud-metrics">
+              <span>Dist: <b id="hudDist">0.0 m</b></span>
+              <span>Slip: <b id="hudSlip">0.0%</b></span>
+              <span>Pitch/Roll: <b id="hudAtt">0.0&deg; / 0.0&deg;</b></span>
+            </div>
+          </div>
+          <div class="hud-overlay bottom-left" id="boulderInspector" hidden>
+            <div class="inspector-title">Fractured 3D Rock <button id="btnCloseBoulder">&times;</button></div>
+            <div id="boulderDetails" class="inspector-body"></div>
+          </div>
+          <div class="soil-legend" id="soilLegend">
+            <span data-body="mars"><i style="background:#64748b"></i>Bedrock</span>
+            <span data-body="mars"><i style="background:#94a3b8"></i>Pavement</span>
+            <span data-body="mars"><i style="background:#c97a4b"></i>Cohesive</span>
+            <span data-body="mars"><i style="background:#eab308"></i>Sand / Low TI</span>
+            <span data-body="mars"><i style="background:#f97316"></i>TAR Ripple</span>
+            <span data-body="moon" hidden><i style="background:#a1a1aa"></i>Highland Regolith</span>
+            <span data-body="moon" hidden><i style="background:#10b981"></i>AstroCompile Corridor (412m &check;)</span>
+            <span data-body="moon" hidden><i style="background:#ef4444"></i>Geometric Path (382m &cross;)</span>
+            <span data-body="moon" hidden><i style="background:#38bdf8"></i>Sunlit Ridge / PSR</span>
+          </div>
+        </div>
+
+        <!-- 708-HOUR LUNAR SYNODIC SUN SCRUBBER (auto-appears on Shackleton) -->
+        <div class="lunar-scrubber" id="lunarScrubberBar" hidden>
+          <div class="lunar-scrubber-top">
+            <div class="lunar-title">
+              <button class="mini-btn sun-play-btn" id="btnPlaySun">&#9728; Play 708h Sun</button>
+              <strong id="lunarHourLabel">Hour 0h (Day 0.0 / 29.5)</strong>
+            </div>
+            <div class="lunar-kpis">
+              <span>Sun: <b id="lunarSunElAz">El 1.2&deg; / Az 9&deg;</b></span>
+              <span>Lit: <b id="lunarLitPct">--%</b></span>
+              <span>Temp: <b id="lunarTempK">-- K</b></span>
+              <span>Max Eclipse: <b id="lunarMaxEclipse">--h</b></span>
+            </div>
+          </div>
+          <input type="range" id="lunarHourSlider" min="0" max="708" step="1" value="0" class="sun-range" />
+        </div>
+
+        <div class="playback-bar">
+          <button class="play-btn" id="btnPlayPause">&#9654; Play Rover</button>
+          <input type="range" id="roverScrubber" min="0" max="100" value="0" />
+          <span id="scrubberLabel" class="mono-sm">0%</span>
+        </div>
+      </section>
+
+      <!-- RIGHT SCREEN: COUNTERFACTUAL PHYSICS & 3-DOMAIN SCIENCE BENCHMARKS -->
+      <section class="panel" id="rightPanel">
+        <div class="panel-header">
+          <div>
+            <h2>3. Counterfactual Lab &amp; Planetary Science</h2>
+            <p class="panel-sub">Client-side Bekker-Wong terramechanics &amp; cross-mission benchmarks</p>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <div class="block-label">Compiled Agent Arm</div>
+          <div class="arm-pills" id="armPills"></div>
+        </div>
+
+        <div class="control-block">
+          <div class="block-label">
+            <span>Counterfactual Terramechanics (Bekker-Wong / Janosi)</span>
+            <span id="cfRiskBadge" class="risk-badge safe">SAFE</span>
+          </div>
+          <div class="slider-grid">
+            <label>
+              <span class="sld-head"><span>Gravity (m/s&sup2;)</span><strong id="valGrav">3.72</strong></span>
+              <input type="range" id="sldGrav" min="1.62" max="9.81" step="0.01" value="3.72" />
+            </label>
+            <label>
+              <span class="sld-head"><span>Stiffness &lambda;<sub>K</sub></span><strong id="valLambda">1.00&times;</strong></span>
+              <input type="range" id="sldLambda" min="0.30" max="2.50" step="0.05" value="1.00" />
+            </label>
+            <label>
+              <span class="sld-head"><span>Friction &Delta;&phi;</span><strong id="valFric">+0.0&deg;</strong></span>
+              <input type="range" id="sldFric" min="-8" max="8" step="0.5" value="0" />
+            </label>
+            <label>
+              <span class="sld-head"><span>Extra Slope &Delta;&theta;</span><strong id="valSlope">+0.0&deg;</strong></span>
+              <input type="range" id="sldSlope" min="-5" max="18" step="0.5" value="0" />
+            </label>
+          </div>
+          <div class="cf-summary-row">
+            <div>Mean Slip: <strong id="cfMeanSlip">--</strong></div>
+            <div>Peak Slip: <strong id="cfMaxSlip">--</strong></div>
+            <div>Sinkage: <strong id="cfSink">--</strong></div>
+            <button class="mini-btn" id="btnResetCf">Reset</button>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title-row">
+            <h3 id="ablationTitle">Jezero Crater Blind Test (N=10)</h3>
+            <div class="ablation-tabs">
+              <button class="ab-tab" data-ab-mode="gale">Gale Curiosity</button>
+              <button class="ab-tab active" data-ab-mode="blind">Jezero Blind</button>
+              <button class="ab-tab" data-ab-mode="lunar">Lunar 708h</button>
+            </div>
+          </div>
+          <div class="ablation-subrow">
+            <span class="ab-badge" id="ablationBadge">-54.6% &middot; p=0.0002 &middot; 9/10 wins</span>
+            <span class="mono-xs" id="ablationNote">Lower Slip MAE (%) is better</span>
+          </div>
+          <canvas id="ablationCanvas" width="460" height="154"></canvas>
+        </div>
+
+        <details class="json-drawer" open>
+          <summary>Inspect Compiled <code>WorldSpec</code> JSON &amp; Orbital Physical Priors</summary>
+          <pre id="worldSpecJson"></pre>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <!-- PERSISTENT FOOTER -->
+  <footer class="footer">
+    <span>
+      &copy; 2026 Yuxuan Li &middot; Nanyang Technological University (NTU), Singapore &middot;
+      PolyForm Noncommercial 1.0.0 (Code) &amp; CC BY-NC-SA 4.0 (Data/Renders) &middot;
+      <a href="mailto:yuxuan.li.17@alumni.ucl.ac.uk?subject=AstroCompile%20Commercial%20License%20Inquiry">Commercial License</a> &middot;
+      NASA/JPL/USGS Data Public Domain
+    </span>
+    <span id="serverStatus" class="mono-sm">Client-Side Engine Ready</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

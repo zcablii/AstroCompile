@@ -1,0 +1,370 @@
+{
+  "schema_version": "2.0.0",
+  "generated_utc": "2026-12-23T12:23:05+00:00",
+  "wall_time_s": 532.31,
+  "benchmark": "Gale-Curiosity-CrossMission-20",
+  "mission": "NASA Mars Science Laboratory (MSL) Curiosity",
+  "crater": "Gale Crater, Mars (~3,700 km from Jezero Crater)",
+  "n_sites": 20,
+  "n_distinct_pds_sites": 20,
+  "n_high_slip_hazards_ge20pct": 9,
+  "navcam_mastcam_count": 16,
+  "slip_mean_range": [
+    0.0137,
+    0.5257
+  ],
+  "themis_ti_range_tiu": [
+    372.0,
+    663.7
+  ],
+  "provenance_urls": {
+    "msl_places": "https://pds-imaging.jpl.nasa.gov/data/msl/msl_places/data_localizations/",
+    "gale_dem_1m": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/MSL_Gale_DEM_Mosaic_1m_v3.tif",
+    "gale_ortho_25cm": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/MSL_Gale_Orthophoto_Mosaic_25cm_v3.tif",
+    "hirise_lbl_west": "https://hirise-pds.lpl.arizona.edu/PDS/RDR/PSP/ORB_009600_009699/PSP_009650_1755/PSP_009650_1755_RED.LBL",
+    "hirise_lbl_east": "https://hirise-pds.lpl.arizona.edu/PDS/RDR/ESP/ORB_023900_023999/ESP_023957_1755/ESP_023957_1755_RED.LBL",
+    "msl_raw_images_api": "https://mars.nasa.gov/api/v1/raw_image_items/"
+  },
+  "sites": [
+    {
+      "seg_tag": "gale_01",
+      "site_id": "gale_s005_d974_1276_sol0123",
+      "region_name": "Bradbury Rise / Yellowknife Bay Bedrock",
+      "sol_range": [
+        123,
+        125
+      ],
+      "pds_site": 5,
+      "n_vo_steps": 35,
+      "distance_true_m": 31.6,
+      "slip_longitudinal": 0.05539,
+      "slip_step_max": 0.14085,
+      "themis_ti_mean": 663.7,
+      "navcam_imageid": "NLA_408331841EDR_F0050938NCAM00218M_",
+      "navcam_instrument": "NAV_LEFT_A"
+    },
+    {
+      "seg_tag": "gale_02",
+      "site_id": "gale_s026_d6_350_sol0528",
+      "region_name": "Dingo Gap Sand Ripple Crossing",
+      "sol_range": [
+        528,
+        535
+      ],
+      "pds_site": 26,
+      "n_vo_steps": 35,
+      "distance_true_m": 26.76,
+      "slip_longitudinal": 0.12169,
+      "slip_step_max": 0.68103,
+      "themis_ti_mean": 491.4,
+      "navcam_imageid": "0528ML0020890050203231E01_DXXX",
+      "navcam_instrument": "MAST_LEFT"
+    },
+    {
+      "seg_tag": "gale_03",
+      "site_id": "gale_s040_d290_504_sol0709",
+      "region_name": "Hidden Valley Sand Trap (Aborted Traverse)",
+      "sol_range": [
+        709,
+        711
+      ],
+      "pds_site": 40,
+      "n_vo_steps": 35,
+      "distance_true_m": 15.297,
+      "slip_longitudinal": 0.52568,
+      "slip_step_max": 0.76334,
+      "themis_ti_mean": 437.55,
+      "navcam_imageid": "NLB_460434879EDR_F0400366NCAM07812M_",
+      "navcam_instrument": "NAV_LEFT_B"
+    },
+    {
+      "seg_tag": "gale_04",
+      "site_id": "gale_s042_d276_486_sol0751",
+      "region_name": "Pahrump Hills / Basal Murray Mudstone",
+      "sol_range": [
+        751,
+        751
+      ],
+      "pds_site": 42,
+      "n_vo_steps": 35,
+      "distance_true_m": 33.908,
+      "slip_longitudinal": 0.01633,
+      "slip_step_max": 0.04821,
+      "themis_ti_mean": 434.59,
+      "navcam_imageid": null,
+      "navcam_instrument": null
+    },
+    {
+      "seg_tag": "gale_05",
+      "site_id": "gale_s051_d1114_1364_sol1179",
+      "region_name": "Bagnold Dunes (High Dune / Namib Sand Trap)",
+      "sol_range": [
+        1179,
+        1183
+      ],
+      "pds_site": 51,
+      "n_vo_steps": 35,
+      "distance_true_m": 12.469,
+      "slip_longitudinal": 0.24312,
+      "slip_step_max": 0.71398,
+      "themis_ti_mean": 497.12,
+      "navcam_imageid": "NLB_502074547EDR_F0511102NCAM00101M_",
+      "navcam_instrument": "NAV_LEFT_B"
+    },
+    {
+      "seg_tag": "gale_06",
+      "site_id": "gale_s056_d924_1212_sol1414",
+      "region_name": "Murray / Stimson Sandstone Bench",
+      "sol_range": [
+        1414,
+        1417
+      ],
+      "pds_site": 56,
+      "n_vo_steps": 35,
+      "distance_true_m": 33.591,
+      "slip_longitudinal": 0.03264,
+      "slip_step_max": 0.07271,
+      "themis_ti_mean": 514.98,
+      "navcam_imageid": "NLB_523117490EDR_M0561122NCAM00560M_",
+      "navcam_instrument": "NAV_LEFT_B"
+    },
+    {
+      "seg_tag": "gale_07",
+      "site_id": "gale_s059_d2202_2470_sol1516",
+      "region_name": "Upper Murray Sand-Draped Slope",
+      "sol_range": [
+        1516,
+        1519
+      ],
+      "pds_site": 59,
+      "n_vo_steps": 35,
+      "distance_true_m": 26.482,
+      "slip_longitudinal": 0.16956,
+      "slip_step_max": 0.55142,
+      "themis_ti_mean": 427.47,
+      "navcam_imageid": "NLB_531969876EDR_M0591998NCAM00560M_",
+      "navcam_instrument": "NAV_LEFT_B"
+    },
+    {
+      "seg_tag": "gale_08",
+      "site_id": "gale_s069_d2122_2350_sol2027",
+      "region_name": "Vera Rubin Ridge (Hematite Bedrock Crest)",
+      "sol_range": [
+        2027,
+        2027
+      ],
+      "pds_site": 69,
+      "n_vo_steps": 35,
+      "distance_true_m": 33.972,
+      "slip_longitudinal": 0.01365,
+      "slip_step_max": 0.03368,
+      "themis_ti_mean": 437.71,
+      "navcam_imageid": "NRB_577361763EDR_M0691858NCAM00536M_",
+      "navcam_instrument": "NAV_RIGHT_B"
+    },
+    {
+      "seg_tag": "gale_09",
+      "site_id": "gale_s079_d264_504_sol2693",
+      "region_name": "Glen Torridon / Greenheugh Pediment Ascent",
+      "sol_range": [
+        2693,
+        2700
+      ],
+      "pds_site": 79,
+      "n_vo_steps": 35,
+      "distance_true_m": 21.39,
+      "slip_longitudinal": 0.23438,
+      "slip_step_max": 0.85568,
+      "themis_ti_mean": 506.46,
+      "navcam_imageid": "NLB_636571985EDR_F0790294CCAM03693M_",
+      "navcam_instrument": "NAV_LEFT_B"
+    },
+    {
+      "seg_tag": "gale_10",
+      "site_id": "gale_s101_d918_1228_sol3839",
+      "region_name": "Upper Mount Sharp / Gediz Vallis Sand-Choked Slope",
+      "sol_range": [
+        3839,
+        3843
+      ],
+      "pds_site": 101,
+      "n_vo_steps": 35,
+      "distance_true_m": 23.313,
+      "slip_longitudinal": 0.30242,
+      "slip_step_max": 0.86622,
+      "themis_ti_mean": 394.48,
+      "navcam_imageid": "NLB_738388158EDR_F1011138CCAM04839M_",
+      "navcam_instrument": "NAV_LEFT_B"
+    },
+    {
+      "seg_tag": "gale_11",
+      "site_id": "gale_s045_d576_942_sol0924",
+      "region_name": "Pahrump / Artist Drive Sand Slope",
+      "sol_range": [
+        924,
+        940
+      ],
+      "pds_site": 45,
+      "n_vo_steps": 35,
+      "distance_true_m": 21.331,
+      "slip_longitudinal": 0.22709,
+      "slip_step_max": 0.78121,
+      "themis_ti_mean": 440.92,
+      "navcam_imageid": "NLB_479433676EDR_F0450558NCAM00350M_",
+      "navcam_instrument": "NAV_LEFT_B"
+    },
+    {
+      "seg_tag": "gale_12",
+      "site_id": "gale_s065_d1084_1378_sol1789",
+      "region_name": "Upper Murray / Vera Rubin Base Sand Trap",
+      "sol_range": [
+        1789,
+        1793
+      ],
+      "pds_site": 65,
+      "n_vo_steps": 35,
+      "distance_true_m": 19.458,
+      "slip_longitudinal": 0.34776,
+      "slip_step_max": 0.76854,
+      "themis_ti_mean": 387.67,
+      "navcam_imageid": "NLB_556320425EDR_F0651174CCAM15903M_",
+      "navcam_instrument": "NAV_LEFT_B"
+    },
+    {
+      "seg_tag": "gale_13",
+      "site_id": "gale_s078_d2558_2888_sol2659",
+      "region_name": "Glen Torridon / Western Butte Steep Climb",
+      "sol_range": [
+        2659,
+        2664
+      ],
+      "pds_site": 78,
+      "n_vo_steps": 35,
+      "distance_true_m": 23.697,
+      "slip_longitudinal": 0.21518,
+      "slip_step_max": 0.71991,
+      "themis_ti_mean": 507.14,
+      "navcam_imageid": "NLB_633993432EDR_F0790000NCAM00354M_",
+      "navcam_instrument": "NAV_LEFT_B"
+    },
+    {
+      "seg_tag": "gale_14",
+      "site_id": "gale_s094_d844_1138_sol3444",
+      "region_name": "Greenheugh / Maria Gordon Notch Sand Trap",
+      "sol_range": [
+        3444,
+        3454
+      ],
+      "pds_site": 94,
+      "n_vo_steps": 35,
+      "distance_true_m": 23.44,
+      "slip_longitudinal": 0.28178,
+      "slip_step_max": 0.74688,
+      "themis_ti_mean": 503.78,
+      "navcam_imageid": null,
+      "navcam_instrument": null
+    },
+    {
+      "seg_tag": "gale_15",
+      "site_id": "gale_s103_d1330_1784_sol3919",
+      "region_name": "Upper Gediz Vallis Ridge Talus/Sand Climb",
+      "sol_range": [
+        3919,
+        3931
+      ],
+      "pds_site": 103,
+      "n_vo_steps": 35,
+      "distance_true_m": 25.9,
+      "slip_longitudinal": 0.20269,
+      "slip_step_max": 0.44819,
+      "themis_ti_mean": 406.61,
+      "navcam_imageid": "NLB_745311537EDR_S1031234NCAM00593M_",
+      "navcam_instrument": "NAV_LEFT_B"
+    },
+    {
+      "seg_tag": "gale_16",
+      "site_id": "gale_s038_d6_244_sol0674",
+      "region_name": "Pre-Hidden Valley Sand Ripple Approach",
+      "sol_range": [
+        674,
+        677
+      ],
+      "pds_site": 38,
+      "n_vo_steps": 35,
+      "distance_true_m": 25.293,
+      "slip_longitudinal": 0.18336,
+      "slip_step_max": 0.61637,
+      "themis_ti_mean": 416.63,
+      "navcam_imageid": "NLB_457591943EDR_F0380338NCAM00282M_",
+      "navcam_instrument": "NAV_LEFT_B"
+    },
+    {
+      "seg_tag": "gale_17",
+      "site_id": "gale_s062_d12_318_sol1648",
+      "region_name": "Linear Bagnold Dunes / Ogunquit Beach Apron",
+      "sol_range": [
+        1648,
+        1659
+      ],
+      "pds_site": 62,
+      "n_vo_steps": 35,
+      "distance_true_m": 28.009,
+      "slip_longitudinal": 0.15045,
+      "slip_step_max": 0.58923,
+      "themis_ti_mean": 371.96,
+      "navcam_imageid": null,
+      "navcam_instrument": null
+    },
+    {
+      "seg_tag": "gale_18",
+      "site_id": "gale_s009_d378_588_sol0344",
+      "region_name": "Cooperstown / Bradbury Sandstone Plains",
+      "sol_range": [
+        344,
+        344
+      ],
+      "pds_site": 9,
+      "n_vo_steps": 35,
+      "distance_true_m": 33.784,
+      "slip_longitudinal": 0.028,
+      "slip_step_max": 0.0632,
+      "themis_ti_mean": 490.17,
+      "navcam_imageid": null,
+      "navcam_instrument": null
+    },
+    {
+      "seg_tag": "gale_19",
+      "site_id": "gale_s075_d912_1182_sol2359",
+      "region_name": "Glen Torridon / Aberlady Clay Bedrock Floor",
+      "sol_range": [
+        2359,
+        2364
+      ],
+      "pds_site": 75,
+      "n_vo_steps": 35,
+      "distance_true_m": 35.425,
+      "slip_longitudinal": 0.01416,
+      "slip_step_max": 0.04789,
+      "themis_ti_mean": 478.68,
+      "navcam_imageid": "NLB_607002562EDR_F0750936CCAM03359M_",
+      "navcam_instrument": "NAV_LEFT_B"
+    },
+    {
+      "seg_tag": "gale_20",
+      "site_id": "gale_s099_d2576_2786_sol3733",
+      "region_name": "Marker Band Valley / Sulfate Bedrock Bench",
+      "sol_range": [
+        3733,
+        3733
+      ],
+      "pds_site": 99,
+      "n_vo_steps": 35,
+      "distance_true_m": 33.621,
+      "slip_longitudinal": 0.02151,
+      "slip_step_max": 0.04695,
+      "themis_ti_mean": 391.92,
+      "navcam_imageid": "NLB_728967771EDR_F1000000CCAM03732M_",
+      "navcam_instrument": "NAV_LEFT_B"
+    }
+  ]
+}

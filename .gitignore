@@ -1,0 +1,53 @@
+# Python build artifacts & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local runtime artifacts, large binaries & sealed blind ground truth
+runs/
+opt/
+data/raw/
+data/bench_splits/blind_test_gt_sealed/
+*.tif.aux.xml
+*.ovr
+*.cub
+
+# LaTeX intermediate build files
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
+paper/*.lof
+paper/*.lot
+
+# Environment variables, credentials & tokens (NEVER commit)
+.env
+.env.*
+*.secret
+*.pem
+*.key
+*token*
+!.gitignore
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

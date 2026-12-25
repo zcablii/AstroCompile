@@ -1,0 +1,51 @@
+{
+  "title": "AstroCompile: Compiling Orbital Planetary Remote Sensing into Photorealistic, Terramechanics-Verified Drivable Worlds",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25",
+  "creators": [
+    {
+      "name": "Li, Yuxuan",
+      "affiliation": "Nanyang Technological University (NTU), Singapore"
+    }
+  ],
+  "description": "AstroCompile is a planetary world compiler and 40-site dual-rover Mars (Jezero Perseverance + Gale Curiosity) plus 1.0 km Artemis III Lunar Shackleton benchmark (AstroBench-40) that compiles 100% public-domain NASA/USGS orbital remote sensing into photorealistic, multi-engine drivable 3D worlds (0.25 m differentiable Mitsuba 3 Hapke SfS, headless Blender Cycles OptiX, PyChrono SCM and CUDA Chrono::CRM GPU SPH, and 256-env MuJoCo MJX) using a locally hosted open-weight Qwen/Qwen4-35B-A3B vision-language model at $0 external API cost. Code is dual-licensed under PolyForm Noncommercial 1.0.0 + Commercial License; generated datasets/renders are licensed under CC BY-NC-SA 4.0 + Commercial License; upstream NASA/USGS planetary data remains Public Domain.",
+  "access_right": "open",
+  "license": {
+    "id": "other-nc"
+  },
+  "keywords": [
+    "planetary robotics",
+    "Mars rover",
+    "Artemis III",
+    "terramechanics",
+    "shape-from-shading",
+    "differentiable rendering",
+    "PyChrono",
+    "Mitsuba 3",
+    "MuJoCo MJX",
+    "digital twin"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zcablii/AstroCompile",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://zcablii.github.io/AstroCompile/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://huggingface.co/spaces/GreatBird/AstroCompile",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/GreatBird/AstroCompile-Bench",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}
